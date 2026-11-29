@@ -174,7 +174,7 @@
 
     .hero h1 {
         margin-bottom: 6px;
-        font-size: clamp(52px, 5vw, 68px);
+        font-size: clamp(28px, 5vw, 28px);
         line-height: 1.05;
         font-weight: 500;
         letter-spacing: -2.8px;
@@ -743,7 +743,7 @@
         }
 
         .hero h1 {
-            font-size: 39px;
+            font-size: 28px;
         }
     }
 
@@ -1052,6 +1052,64 @@
     }
 
     </style>
+
+<style id="requested-hero-and-card-refinements">
+/* Refined hero hierarchy */
+.hero h1{
+  font-size:clamp(30px,5.2vw,64px)!important;
+  line-height:1.06!important;
+  letter-spacing:-3.2px!important;
+  margin-bottom:22px!important;
+}
+.hero .subtitle{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:2px!important;
+  margin:0 auto 14px!important;
+  font-size:26px!important;
+  line-height:1.18!important;
+  font-weight:500!important;
+  letter-spacing:-.7px!important;
+  color:#292d33!important;
+}
+.hero-name{display:block!important}
+.hero-role{
+  display:block!important;
+  font-size:17px!important;
+  line-height:1.35!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  color:#777e88!important;
+}
+.hero-location{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  margin:0 auto!important;
+  padding:7px 13px!important;
+  border:1px solid #e3e6ea!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.72)!important;
+  color:#626974!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  letter-spacing:.2px!important;
+}
+.hero-location i{font-size:11px!important;color:#737b86!important}
+.hero .tagline{display:none!important}
+/* Remove fine divider/border treatments from project cards and image panels. */
+.landing-projects .project-card{border:0!important}
+.landing-projects .project-card-media{border:0!important}
+.landing-projects .project-card-content{border:0!important}
+@media(max-width:560px){
+  .hero h1{font-size:clamp(29px,8vw,42px)!important;letter-spacing:-2px!important}
+  .hero .subtitle{font-size:23px!important}
+  .hero-role{font-size:16px!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -1064,7 +1122,7 @@
             <a href="#projects">Projects</a>
             <a href="#resume">Resume</a>
             <a href="#about">About Me</a>
-            <a href="#contact">Get in touch</a>
+            <a class="nav-contact" href="#contact">Get In Touch <span aria-hidden="true">↗</span></a>
         </div>
         <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" type="button">
             <span></span><span></span><span></span>
@@ -1073,7 +1131,7 @@
             <a href="#projects">Projects</a>
             <a href="#resume">Resume</a>
             <a href="#about">About Me</a>
-            <a href="#contact">Get in touch</a>
+            <a class="nav-contact" href="#contact">Get In Touch <span aria-hidden="true">↗</span></a>
         </div>
     </nav>
 
@@ -1083,10 +1141,9 @@
     <!-- Hero -->
     <div class="hero">
         <div class="hero-content">
-            <p class="quote">“I design for the moments when complexity has<br class="desktop-break"> to become clarity.”</p>
-            <h1>Hi, I’m<br>Janhavi Waikar</h1>
-            <p class="subtitle">Product Designer</p>
-            <p class="tagline">Designing agentic AI experiences that streamline data ingestion across complex, large-scale data workflows.</p>
+            <h1>Crafting Agentic AI<br>&amp; Data-Driven Solutions</h1>
+            <p class="subtitle"><span class="hero-name">Janhavi Waikar</span><span class="hero-role">Product Designer</span></p>
+            <p class="hero-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bengaluru</p>
         </div>
     </div>
 
@@ -1137,24 +1194,8 @@
 <!-- Process Section -->
 <section id="process" style="padding:80px 0; background:#fff; border-bottom:1px solid #e8eaed; position:relative; overflow:hidden;">
 
-    <!-- Notebook lines with blurred edges -->
-    <div style="position:absolute;inset:0;pointer-events:none;z-index:0;">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <defs>
-                <pattern id="nblines" x="0" y="0" width="100%" height="44" patternUnits="userSpaceOnUse">
-                    <line x1="0" y1="43.5" x2="10000" y2="43.5" stroke="#e8eaed" stroke-width="1"/>
-                </pattern>
-                <linearGradient id="fadeH" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
-                    <stop offset="12%" stop-color="#fff" stop-opacity="0"/>
-                    <stop offset="88%" stop-color="#fff" stop-opacity="0"/>
-                    <stop offset="100%" stop-color="#fff" stop-opacity="1"/>
-                </linearGradient>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#nblines)"/>
-            <rect width="100%" height="100%" fill="url(#fadeH)"/>
-        </svg>
-    </div>
+    <!-- Soft dotted texture -->
+    <div class="process-dot-field" aria-hidden="true"></div>
 
     <!-- Section Header -->
     <div class="process-heading-wrap" style="text-align:center;margin-bottom:64px;position:relative;z-index:1;padding:0 40px;">
@@ -1348,7 +1389,7 @@
 
     <div class="resume-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 60px;">
         <!-- Job 1 -->
-        <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-soft); transition: all 0.3s ease;">
+        <div class="resume-card experience-card">
             <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Full-time</div>
             <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Acuity Analytics</div>
             <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Mar 2025 - Present</div>
@@ -1356,7 +1397,7 @@
         </div>
 
         <!-- Job 2 -->
-        <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-soft); transition: all 0.3s ease;">
+        <div class="resume-card experience-card">
             <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Internship</div>
             <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Acuity Analytics</div>
             <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Sep 2024 - Mar 2025</div>
@@ -1364,7 +1405,7 @@
         </div>
 
         <!-- Job 3 -->
-        <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-soft); transition: all 0.3s ease;">
+        <div class="resume-card experience-card">
             <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Internship</div>
             <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Mondelēz International</div>
             <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Jun 2024 - Sep 2024</div>
@@ -1372,7 +1413,7 @@
         </div>
 
         <!-- Education 1 -->
-        <div style="background: #f2f3f5; border: 1px solid var(--gray-2); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-soft); transition: all 0.3s ease;">
+        <div class="resume-card education-card">
             <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  P.G. Diploma • 88%</div>
             <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Design & Innovation</div>
             <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2023-2024</div>
@@ -1380,7 +1421,7 @@
         </div>
 
         <!-- Education 2 -->
-        <div style="background:#f2f3f5; border: 1px solid var(--gray-2); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-soft); transition: all 0.3s ease;">
+        <div class="resume-card education-card">
             <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  MBA • 85.6%</div>
             <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Marketing & HR</div>
             <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2021-2023</div>
@@ -1388,7 +1429,7 @@
         </div>
 
         <!-- Education 3 -->
-        <div style="background: #f2f3f5; border: 1px solid var(--gray-2); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-soft); transition: all 0.3s ease;">
+        <div class="resume-card education-card">
             <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  BBA • 71.4%</div>
             <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Management Science</div>
             <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2018-2021</div>
@@ -2130,6 +2171,304 @@ section > h2,
     #contact .contact-item::after {
         right: 16px !important;
     }
+}
+</style>
+
+
+<style id="portfolio-refresh-overrides">
+/* --- Minimal, dimensional landing refresh --- */
+:root{
+  --ink:#17191d;
+  --black:#151619;
+  --gray-5:#686d75;
+  --shadow-soft:0 16px 42px rgba(22,27,34,.075);
+}
+.site-nav{
+  min-height:62px; padding:0 10px 0 26px; gap:18px;
+  background:rgba(255,255,255,.88); border:1px solid rgba(225,227,231,.78);
+  box-shadow:0 8px 30px rgba(20,24,30,.065); backdrop-filter:blur(18px);
+}
+.logo{font-size:25px; padding-right:10px; letter-spacing:-1.2px}
+.nav-divider{height:27px; opacity:.65}
+.nav-links{gap:5px}
+.nav-links a{font-size:14px; padding:10px 13px; color:#4d5158}
+.nav-links a:hover{color:#111}
+.nav-links a.nav-contact,.nav-mobile a.nav-contact{
+  display:inline-flex; align-items:center; justify-content:center; gap:13px;
+  margin-left:8px; padding:11px 18px; border-radius:999px;
+  color:#fff; background:#292b2f; font-size:13px; font-weight:500;
+  box-shadow:0 5px 14px rgba(0,0,0,.14); transition:all .25s ease;
+}
+.nav-links a.nav-contact:hover,.nav-mobile a.nav-contact:hover{
+  color:#fff; background:#111; transform:translateY(-2px);
+}
+.nav-mobile a.nav-contact{margin:8px 0 0; width:max-content}
+.landing{
+  margin:38px 4.5% 0; padding:110px 38px 48px; min-height:0;
+  border-radius:34px; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(225,230,239,.62),transparent 42%),
+    linear-gradient(145deg,#fafafa 0%,#f4f5f6 52%,#fff 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.landing::before{
+  background-image:radial-gradient(#cbd0d8 1px,transparent 1px);
+  background-size:27px 27px; opacity:.22;
+  mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 68%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 68%);
+}
+.hero-content{max-width:980px}
+.hero .quote{
+  margin:0 auto 22px; max-width:none; font-size:13px; font-style:normal;
+  font-weight:500; letter-spacing:2px; text-transform:uppercase;
+  color:#858a93;
+}
+.hero h1{
+  max-width:900px; margin:0 auto 18px; font-size:clamp(28px,6.2vw,78px);
+  line-height:1.02; letter-spacing:-4.1px; font-weight:500;
+  color:#17191d; text-wrap:balance;
+}
+.hero .subtitle{
+  margin:0 auto 8px; font-size:19px; font-weight:500;
+  letter-spacing:-.3px; color:#383c43;
+}
+.hero-role{font-weight:300;color:#858a92}
+.hero-location{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  margin:0 auto 23px; color:#777d86; font-size:13px; font-weight:400;
+}
+.hero-location i{font-size:12px;color:#555b64}
+.hero .tagline{
+  max-width:660px; font-size:17px; line-height:1.65;
+  color:#646a73; font-weight:300; letter-spacing:0;
+}
+.landing-projects{margin:76px auto 0; max-width:1120px}
+.landing-projects .projects-grid{gap:24px;max-width:100%;align-items:stretch}
+.landing-projects .project-link{border-radius:20px; padding:12px; transition:background .28s ease,box-shadow .28s ease,transform .28s ease}
+.landing-projects .project-card{
+  width:100%; min-height:0; overflow:visible; border-radius:12px;
+  background:transparent; box-shadow:none; transform:none;
+}
+.landing-projects .project-card::before{display:none}
+.landing-projects .project-card-media{
+  flex:0 0 220px!important; width:100%!important; height:220px!important;
+  min-height:220px!important; border-radius:12px; background-size:cover!important;
+  background-position:center!important; overflow:hidden;
+}
+.landing-projects .project-card-content{
+  display:block; min-height:0; margin:0; padding:17px 4px 5px;
+  background:transparent; text-align:left;
+}
+.landing-projects .project-card-content h3{
+  text-align:left; font-size:17px; line-height:1.4; font-weight:500;
+  letter-spacing:-.35px; color:#24272c;
+}
+.landing-projects .project-link:hover{
+  background:#fff; box-shadow:0 16px 40px rgba(22,27,34,.09);
+  transform:translateY(-5px);
+}
+.landing-projects .project-card:hover{background:transparent;box-shadow:none;transform:none}
+section{padding-top:94px;padding-bottom:94px}
+section h2{font-size:42px;font-weight:500;letter-spacing:-1.5px}
+#process{
+  background:#fff!important; border-bottom:0!important;
+  isolation:isolate;
+}
+.process-dot-field{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(#cfd3d9 1px,transparent 1px);
+  background-size:18px 18px; opacity:.32;
+  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%);
+}
+.process-grid{gap:28px 26px}
+.pcard{
+  width:100%; min-height:190px; border:1px solid rgba(226,229,233,.8);
+  border-radius:18px; box-shadow:0 8px 24px rgba(20,25,32,.045);
+  transform:none; background:rgba(255,255,255,.9);
+}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(20,25,32,.10)}
+.pcard-number{font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;color:#a4a9b1;padding:22px 22px 0}
+.pcard-white{padding:12px 22px 10px}
+.pcard-title{font-size:17px}
+.pcard-gray{background:transparent;margin:0;padding:0 22px 22px;width:auto}
+.pcard-desc{font-size:14px}
+.resume-grid{gap:18px!important}
+.resume-grid>.resume-card{
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:230px; padding:30px!important; text-align:left!important;
+  border:0!important; border-radius:18px!important;
+  background:transparent!important; box-shadow:none!important;
+  transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
+}
+.resume-grid>.resume-card::before{
+  content:""; position:absolute; z-index:-1; right:14px; top:12px;
+  width:112px;height:112px;opacity:.075;transform:rotate(-18deg);
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+}
+.resume-grid>.experience-card::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2317191d'%3E%3Cpath d='M4 4h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5v1h3v2H6v-2h3v-1H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v11h16V6z'/%3E%3C/svg%3E");
+}
+.resume-grid>.education-card::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2317191d'%3E%3Cpath d='m12 3 11 6-11 6L1 9zm-7 9.1 7 3.82 7-3.82V17c-4.6 3.2-9.4 3.2-14 0zM22 10v6h-2v-7z'/%3E%3C/svg%3E");
+}
+.resume-grid>.resume-card:hover{
+  background:#fff!important; box-shadow:0 15px 38px rgba(22,27,34,.09)!important;
+  transform:translateY(-4px);
+}
+.resume-grid>.resume-card>div,.resume-grid>.resume-card>p{position:relative;z-index:1}
+.resume-grid>.resume-card>div:first-child{color:#777d86!important;font-size:11px!important;letter-spacing:1px!important}
+.resume-grid>.resume-card>div:nth-child(2){font-size:19px!important;font-weight:600!important}
+.resume-grid>.resume-card p{font-size:13px!important}
+.awards-grid{gap:20px!important}
+.awards-grid>a>div{
+  border:0!important; border-radius:17px!important; background:transparent!important;
+  box-shadow:none!important; overflow:hidden; transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
+}
+.awards-grid>a:hover>div{
+  background:#fff!important; box-shadow:0 15px 38px rgba(22,27,34,.09)!important;
+  transform:translateY(-5px)!important;
+}
+.awards-grid>a img{border-radius:12px;object-fit:cover}
+.awards-grid>a>div>div{padding:18px 8px!important;text-align:left}
+.awards-grid>a>div>div>div:first-child{font-size:16px!important;font-weight:500!important}
+#contact{background:#fff!important}
+#contact .contact-stack{gap:12px}
+#contact .contact-item{
+  min-height:138px; padding:25px 18px; border:0!important;
+  border-radius:17px!important; background:transparent!important;
+  box-shadow:none!important; transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
+}
+#contact .contact-item::after{display:none}
+#contact .contact-item:hover{
+  background:#fff!important; box-shadow:0 14px 36px rgba(22,27,34,.085)!important;
+  transform:translateY(-4px);
+}
+#contact .contact-icon{
+  width:43px;height:43px;border:0!important;border-radius:13px;
+  background:#f1f2f4!important;box-shadow:none!important;color:#282b30;
+}
+#contact .contact-item:hover .contact-icon{background:#292b2f!important;color:#fff}
+footer{max-width:100%;width:100%;color:#858a92}
+@media(max-width:900px){
+ .landing-projects .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:768px){
+ .site-nav{padding:11px 17px;min-height:56px;gap:12px}
+ .logo{font-size:24px}
+ .landing{margin:22px 12px 0;padding:76px 18px 28px;border-radius:25px}
+ .hero .quote{font-size:10px;letter-spacing:1.5px;margin-bottom:19px}
+ .hero h1{font-size:clamp(28px,8.5vw,28px);letter-spacing:-2.2px}
+ .hero .subtitle{font-size:17px}
+ .hero .tagline{font-size:15px}
+ .landing-projects{margin-top:48px}
+ .landing-projects .projects-grid{grid-template-columns:1fr;max-width:440px;gap:13px}
+ .landing-projects .project-card-media{height:clamp(190px,58vw,245px)!important;min-height:190px!important;flex-basis:clamp(190px,58vw,245px)!important}
+ .landing-projects .project-link{padding:10px}
+ section{padding-top:72px;padding-bottom:72px}
+ section h2{font-size:35px}
+ .process-grid{grid-template-columns:1fr;padding:12px 22px}
+ .resume-grid{grid-template-columns:1fr!important}
+ .resume-grid>.resume-card{min-height:0}
+ #contact .contact-stack{grid-template-columns:1fr;max-width:520px}
+}
+@media(max-width:480px){
+ .hero h1{font-size:28px}
+ .hero .tagline{font-size:14px}
+ .landing{padding-left:14px;padding-right:14px}
+}
+@media(hover:none){
+ .landing-projects .project-link,.resume-grid>.resume-card,.awards-grid>a>div,#contact .contact-item{background:transparent}
+}
+</style>
+
+
+<style id="precision-fixes">
+/* Project surface belongs to the card itself: invisible until hover. */
+.landing-projects .project-link{
+  padding:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  border-radius:20px;
+}
+.landing-projects .project-card{
+  width:100%!important;
+  padding:12px!important;
+  border-radius:20px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  overflow:hidden!important;
+  transition:background .25s ease,box-shadow .25s ease,transform .25s ease!important;
+}
+.landing-projects .project-link:hover .project-card,
+.landing-projects .project-card:hover{
+  background:#fff!important;
+  box-shadow:0 14px 34px rgba(25,30,35,.12)!important;
+  transform:translateY(-4px)!important;
+}
+.landing-projects .project-card-content{
+  padding:16px 7px 7px!important;
+  background:transparent!important;
+}
+.landing-projects .project-card-content h3{text-align:left!important}
+
+/* Restore the original playful process-card treatment; retain dotted section backdrop. */
+.process-grid{gap:40px 32px!important}
+.pcard{
+  background:#fff!important;
+  border:0!important;
+  border-radius:14px!important;
+  box-shadow:0 6px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06)!important;
+  transform:rotate(var(--rot))!important;
+  transition:transform .3s ease,box-shadow .3s ease!important;
+  width:fit-content!important;
+  min-height:0!important;
+}
+.pcard:hover{
+  transform:rotate(0deg) translateY(-6px)!important;
+  box-shadow:0 16px 48px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.07)!important;
+}
+.pcard-number{
+  font-family:'Caveat',cursive!important;
+  font-size:28px!important;
+  font-weight:300!important;
+  color:#c8cdd8!important;
+  padding:24px 24px 0!important;
+}
+.pcard-white{padding:10px 24px 16px!important}
+.pcard-title{font-size:18px!important;font-weight:500!important}
+.pcard-gray{
+  background:#f2f3f5!important;
+  border-radius:10px!important;
+  margin:0 14px 14px!important;
+  padding:14px 16px!important;
+  width:auto!important;
+}
+.pcard-desc{font-size:13.5px!important}
+
+/* Smaller, quieter decorative resume icons. */
+.resume-grid>.resume-card::before{
+  width:76px!important;
+  height:76px!important;
+  right:18px!important;
+  top:17px!important;
+  opacity:.07!important;
+}
+
+/* Give award descriptions and titles comfortable breathing room. */
+.awards-grid>a>div>div{
+  padding:20px 20px 23px!important;
+  text-align:left!important;
+}
+.awards-grid>a>div>div>div:first-child{margin-bottom:8px!important}
+.awards-grid>a>div>div>p{margin-top:10px!important;line-height:1.65!important}
+@media(max-width:560px){
+  .landing-projects .project-link{padding:0!important}
+  .landing-projects .project-card{padding:10px!important}
+  .awards-grid>a>div>div{padding:17px 16px 20px!important}
 }
 </style>
 
