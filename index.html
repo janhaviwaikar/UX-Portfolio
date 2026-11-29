@@ -1,2476 +1,2480 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Janhavi Waikar - Product Designer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Janhavi Waikar - Product Designer</title>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
 
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --black: #111111;
+            --ink: #171717;
+            --gray-1: #f8f9fa;
+            --gray-2: #eef0f2;
+            --gray-3: #dfe2e6;
+            --gray-4: #8b9098;
+            --gray-5: #5f646c;
+            --shadow-soft: 0 8px 28px rgba(25, 30, 35, 0.08);
+            --shadow-nav: 0 7px 22px rgba(25, 30, 35, 0.10);
+            --radius-xl: 34px;
+            --radius-lg: 18px;
+            --radius-md: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+    /* Floating portfolio navigation — matched to index */
+    .site-nav{
+    position:sticky;top:20px;z-index:20;
+    display:flex;justify-content:center;align-items:center;
+    padding:0 10px 0 30px; min-height: 68px; gap:0px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+    border-radius:40px;border:1px solid rgba(232,234,237,.8);
+    width:fit-content;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,.08);
+    }
+    .logo{font-weight:500;font-size:32px;letter-spacing:-1.5px;color:var(--ink);text-decoration:none; padding-right: 22px;
+            margin-right: 2px;}
+    .nav-divider{width:1px;height:36px;background:var(--gray-3)}
+    .nav-links{display:flex;gap:12px;align-items:center}
+    .nav-links a,.nav-mobile a{
+    padding:12px 16px;text-decoration:none;font-size:18px;font-weight:400;
+    color:var(--ink);transition:color .25s ease;font-family:'Outfit',sans-serif;
+    }
+    .nav-links a:hover, .nav-mobile a:hover {
+    color: #70757d;
     }
 
-    :root {
-        --white: #ffffff;
-        --black: #111111;
-        --ink: #171717;
-        --gray-1: #f8f9fa;
-        --gray-2: #eef0f2;
-        --gray-3: #dfe2e6;
-        --gray-4: #8b9098;
-        --gray-5: #5f646c;
-        --shadow-soft: 0 8px 28px rgba(25, 30, 35, 0.08);
-        --shadow-nav: 0 7px 22px rgba(25, 30, 35, 0.10);
-        --radius-xl: 34px;
-        --radius-lg: 18px;
-        --radius-md: 16px;
+    .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    z-index: 100;
     }
 
-    html {
-        scroll-behavior: smooth;
+    .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
-    body {
-        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        line-height: 1.6;
-        color: var(--ink);
-        background: var(--white);
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
+    /* Morph to X Animation when active */
+    .hamburger.is-active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
     }
 
-/* Floating portfolio navigation — matched to index */
-.site-nav{
-  position:sticky;top:20px;z-index:20;
-  display:flex;justify-content:center;align-items:center;
-  padding:0 10px 0 30px; min-height: 68px; gap:0px;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
-  border-radius:40px;border:1px solid rgba(232,234,237,.8);
-  width:fit-content;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,.08);
-}
-.logo{font-weight:500;font-size:32px;letter-spacing:-1.5px;color:var(--ink);text-decoration:none; padding-right: 22px;
-        margin-right: 2px;}
-.nav-divider{width:1px;height:36px;background:var(--gray-3)}
-.nav-links{display:flex;gap:12px;align-items:center}
-.nav-links a,.nav-mobile a{
-  padding:12px 16px;text-decoration:none;font-size:18px;font-weight:400;
-  color:var(--ink);transition:color .25s ease;font-family:'Outfit',sans-serif;
-}
-.nav-links a:hover, .nav-mobile a:hover {
-  color: #70757d;
-}
-
-.hamburger {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 24px;
-  height: 18px;
-  cursor: pointer;
-  background: transparent;
-  border: none;
-  padding: 0;
-  z-index: 100;
-}
-
-.hamburger span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--ink);
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-/* Morph to X Animation when active */
-.hamburger.is-active span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-
-.hamburger.is-active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.is-active span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-.nav-mobile {
-  display: none;
-}
-
-@media(max-width:1050px){
-  .site-nav{top:16px}
-}
-
-@media(max-width:768px){
-  .site-nav{width:calc(100% - 32px);justify-content:flex-start;gap:18px;padding:13px 18px;top:14px}
-  .nav-links{display:none}.nav-divider{display:none}.hamburger{display:flex;margin-left:auto}
-  .nav-mobile.active{position:absolute;display:flex;top:56px;left:0;right:0;padding:16px 18px;flex-direction:column;gap:4px;background:rgba(255,255,255,.98);border:1px solid var(--gray-2);border-radius:18px;box-shadow:var(--shadow-soft)}
-  .nav-mobile a{padding:10px 4px;font-size:14px}
-}
-
-/* ---------- Merged landing / hero + projects ---------- */
-    .landing {
-        position: relative;
-        margin: 76px 5.5% 0;
-        padding: 78px 38px 30px;
-        min-height: 865px;
-        overflow: visible;
-        background:
-            linear-gradient(#F2F3F5, #ffffff);
-        border-radius: var(--radius-xl);
+    .hamburger.is-active span:nth-child(2) {
+    opacity: 0;
     }
 
-    .landing::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        border-radius: inherit;
-        background-image: radial-gradient(#e2e4e7 1.4px, transparent 1.4px);
-        background-size: 165px 165px;
-        opacity: 0.24;
-        mask-image: linear-gradient(to bottom, black 0%, transparent 68%);
-        -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 68%);
+    .hamburger.is-active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
     }
 
-    .hero {
-        position: relative;
-        z-index: 2;
-        padding: 0;
-        min-height: auto;
-        text-align: center;
-        background: transparent;
-        overflow: visible;
+    .nav-mobile {
+    display: none;
     }
 
-    .hero::before,
-    .hero::after {
-        display: none;
+    @media(max-width:1050px){
+    .site-nav{top:16px}
     }
 
-    .hero-content {
-        position: relative;
-        z-index: 2;
-        max-width: 920px;
-        margin: 0 auto;
+    @media(max-width:768px){
+    .site-nav{width:calc(100% - 32px);justify-content:flex-start;gap:18px;padding:13px 18px;top:14px}
+    .nav-links{display:none}.nav-divider{display:none}.hamburger{display:flex;margin-left:auto}
+    .nav-mobile.active{position:absolute;display:flex;top:56px;left:0;right:0;padding:16px 18px;flex-direction:column;gap:4px;background:rgba(255,255,255,.98);border:1px solid var(--gray-2);border-radius:18px;box-shadow:var(--shadow-soft)}
+    .nav-mobile a{padding:10px 4px;font-size:14px}
     }
 
-    .hero .quote {
-        margin: 0 auto 50px;
-        max-width: 760px;
-        font-size: 29px;
-        line-height: 1.35;
-        font-weight: 300;
-        color: #4e5259;
-        letter-spacing: 0.2px;
-        font-style: italic;
+    /* ---------- Merged landing / hero + projects ---------- */
+        .landing {
+            position: relative;
+            margin: 76px 5.5% 0;
+            padding: 78px 38px 30px;
+            min-height: 865px;
+            overflow: visible;
+            background:
+                linear-gradient(#F2F3F5, #ffffff);
+            border-radius: var(--radius-xl);
+        }
+
+        .landing::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border-radius: inherit;
+            background-image: radial-gradient(#e2e4e7 1.4px, transparent 1.4px);
+            background-size: 165px 165px;
+            opacity: 0.24;
+            mask-image: linear-gradient(to bottom, black 0%, transparent 68%);
+            -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 68%);
+        }
+
+        .hero {
+            position: relative;
+            z-index: 2;
+            padding: 0;
+            min-height: auto;
+            text-align: center;
+            background: transparent;
+            overflow: visible;
+        }
+
+        .hero::before,
+        .hero::after {
+            display: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .hero .quote {
+            margin: 0 auto 50px;
+            max-width: 760px;
+            font-size: 29px;
+            line-height: 1.35;
+            font-weight: 300;
+            color: #4e5259;
+            letter-spacing: 0.2px;
+            font-style: italic;
+        }
+
+        .hero h1 {
+            margin-bottom: 6px;
+            font-size: clamp(28px, 5vw, 40px);
+            line-height: 1.05;
+            font-weight: 500;
+            letter-spacing: -2.8px;
+            color: var(--black);
+        }
+
+        .hero .subtitle {
+            margin-bottom: 34px;
+            font-size: 35px;
+            line-height: 1.15;
+            font-weight: 500;
+            color: var(--black);
+            letter-spacing: -1px;
+        }
+
+        .hero .tagline {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 24px;
+            line-height: 1.35;
+            color: #252525;
+            font-weight: 300;
+            letter-spacing: -0.35px;
+        }
+
+        .landing-projects {
+            position: relative;
+            z-index: 3;
+            margin-top: 78px;
+        }
+
+        .landing-projects .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1080px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .landing-projects .project-link {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .landing-projects .project-card {
+            position: relative;
+            width: 345px;
+            max-width: 100%;
+            min-height: 280px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-size: 100% 220px;
+            background-position: top center;
+            background-repeat: no-repeat;
+
+        }
+
+    /* Individual project images */
+
+    .project-chaos {
+        background-image: url("chat.png");
     }
 
-    .hero h1 {
-        margin-bottom: 6px;
-        font-size: 34px;
-        line-height: 1.05;
-        font-weight: 500;
-        letter-spacing: -2.8px;
-        color: var(--black);
+    .project-daily-apps {
+        background-image: url("apps.png");
     }
-
-    .hero .subtitle {
-        margin-bottom: 34px;
-        font-size: 35px;
-        line-height: 1.15;
-        font-weight: 500;
-        color: var(--black);
-        letter-spacing: -1px;
+            
+    .project-dls {
+        background-image: url("DLS.png");
     }
-
-    .hero .tagline {
-        max-width: 720px;
-        margin: 0 auto;
-        font-size: 24px;
-        line-height: 1.35;
-        color: #252525;
-        font-weight: 300;
-        letter-spacing: -0.35px;
+    /*    
+    .project-etl {
+        background-image: url("ETL.png");
     }
+        */
 
-    .landing-projects {
-        position: relative;
-        z-index: 3;
-        margin-top: 78px;
-    }
+        .landing-projects .project-card::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            top: 20px;
+            height: 1px;
+            
+            opacity: 0.65;
+        }
 
-    .landing-projects .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        .landing-projects .project-card:hover {
+            transform: translateY(-5px);
+            background: #fff;
+            box-shadow: 0 14px 34px rgba(25, 30, 35, 0.12);
+        }
+
+        .landing-projects .project-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .landing-projects .project-card-content {
+            display: flex;
+            align-items: center;
+            min-height: 60px;
+            margin-top: 220px;
+            padding: 14px 18px 16px;
+            background: #ffffff;
+        }
+
+        .landing-projects .project-card-content h3 {
+            margin: 0;
+            width: 100%;
+            color: var(--black);
+            font-size: 18px;
+            line-height: 1.3;
+            font-weight: 400;
+            letter-spacing: -0.35px;
+            text-align: center;
+        }
+
+        .landing-projects .project-link {
+            display: flex;
+            justify-content: center;
+        }
+
+        .landing-projects .project-tags {
+            display: none;
+        }
+
+        /* ---------- Lower page content: same content, refreshed visual language ---------- */
+        section {
+            padding: 88px 5.5%;
+            background: var(--white);
+            border-bottom: 0;
+            position: relative;
+        }
+
+        section h2 {
+            font-size: 42px;
+            line-height: 1.1;
+            font-weight: 500;
+            margin-bottom: 42px;
+            letter-spacing: -1.4px;
+            color: var(--black);
+        }
+
+        section h3 {
+            font-size: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--gray-4);
+            margin-bottom: 16px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .skills-category,
+        .experience-timeline,
+        .about-content,
+        .certificate {
+            background: linear-gradient(145deg, #f8f9fa, #f3f4f6);
+            border: 1px solid var(--gray-2);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .skills-category {
+            padding: 34px;
+            border-radius: var(--radius-lg);
+        }
+
+        .skills-category h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-5);
+            margin-bottom: 24px;
+            letter-spacing: 0.8px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-2);
+            font-size: 16px;
+            color: var(--black);
+            font-weight: 400;
+        }
+
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+
+        .skill-dot {
+            width: 7px;
+            height: 7px;
+            background: #aeb3ba;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .experience-timeline {
+            padding: 36px;
+            border-radius: var(--radius-lg);
+        }
+
+        .experience-item {
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--gray-2);
+            margin-bottom: 28px;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .company-name {
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            color: var(--gray-5);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .job-date {
+            color: var(--gray-4);
+            font-size: 13px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .job-description {
+            color: var(--gray-5);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .certificates-grid {
+            display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 20px;
-        max-width: 1080px;
-        margin: 0 auto;
-        align-items: start;
-    }
-
-    .landing-projects .project-link {
-        display: block;
         width: 100%;
-        min-width: 0;
-        text-decoration: none;
-        color: inherit;
     }
-
-    .landing-projects .project-card {
-        position: relative;
-        width: 345px;
-        max-width: 100%;
-        min-height: 280px;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        padding: 0;
-        border-radius: var(--radius-md);
-        cursor: pointer;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        background-size: 100% 220px;
-        background-position: top center;
-        background-repeat: no-repeat;
-
-    }
-
-/* Individual project images */
-
-.project-chaos {
-    background-image: url("chat.png");
-}
-
-.project-daily-apps {
-    background-image: url("apps.png");
-}
-        
-.project-dls {
-    background-image: url("DLS.png");
-}
-/*    
-.project-etl {
-    background-image: url("ETL.png");
-}
-      */
-
-    .landing-projects .project-card::before {
-        content: "";
-        position: absolute;
-        left: 20px;
-        right: 20px;
-        top: 20px;
-        height: 1px;
-        
-        opacity: 0.65;
-    }
-
-    .landing-projects .project-card:hover {
-        transform: translateY(-5px);
-        background: #fff;
-        box-shadow: 0 14px 34px rgba(25, 30, 35, 0.12);
-    }
-
-    .landing-projects .project-card img {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-
-    .landing-projects .project-card-content {
-        display: flex;
-        align-items: center;
-        min-height: 60px;
-        margin-top: 220px;
-        padding: 14px 18px 16px;
-        background: #ffffff;
-    }
-
-    .landing-projects .project-card-content h3 {
-        margin: 0;
-        width: 100%;
-        color: var(--black);
-        font-size: 18px;
-        line-height: 1.3;
-        font-weight: 400;
-        letter-spacing: -0.35px;
-        text-align: center;
-    }
-
-    .landing-projects .project-link {
-        display: flex;
-        justify-content: center;
-    }
-
-    .landing-projects .project-tags {
-        display: none;
-    }
-
-    /* ---------- Lower page content: same content, refreshed visual language ---------- */
-    section {
-        padding: 88px 5.5%;
-        background: var(--white);
-        border-bottom: 0;
-        position: relative;
-    }
-
-    section h2 {
-        font-size: 42px;
-        line-height: 1.1;
-        font-weight: 500;
-        margin-bottom: 42px;
-        letter-spacing: -1.4px;
-        color: var(--black);
-    }
-
-    section h3 {
-        font-size: 15px;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.7px;
-        color: var(--gray-4);
-        margin-bottom: 16px;
-    }
-
-    .skills-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 22px;
-    }
-
-    .skills-category,
-    .experience-timeline,
-    .about-content,
-    .certificate {
-        background: linear-gradient(145deg, #f8f9fa, #f3f4f6);
-        border: 1px solid var(--gray-2);
-        box-shadow: var(--shadow-soft);
-    }
-
-    .skills-category {
-        padding: 34px;
-        border-radius: var(--radius-lg);
-    }
-
-    .skills-category h3 {
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--gray-5);
-        margin-bottom: 24px;
-        letter-spacing: 0.8px;
-    }
-
-    .skills-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .skill-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--gray-2);
-        font-size: 16px;
-        color: var(--black);
-        font-weight: 400;
-    }
-
-    .skill-item:last-child {
-        border-bottom: none;
-    }
-
-    .skill-dot {
-        width: 7px;
-        height: 7px;
-        background: #aeb3ba;
-        border-radius: 50%;
-        flex-shrink: 0;
-    }
-
-    .experience-timeline {
-        padding: 36px;
-        border-radius: var(--radius-lg);
-    }
-
-    .experience-item {
-        padding-bottom: 28px;
-        border-bottom: 1px solid var(--gray-2);
-        margin-bottom: 28px;
-    }
-
-    .experience-item:last-child {
-        border-bottom: none;
-        margin-bottom: 0;
-        padding-bottom: 0;
-    }
-
-    .company-name {
-        font-weight: 500;
-        font-size: 16px;
-        color: var(--black);
-        margin-bottom: 5px;
-    }
-
-    .job-title {
-        color: var(--gray-5);
-        font-size: 14px;
-        font-weight: 500;
-        margin-bottom: 4px;
-    }
-
-    .job-date {
-        color: var(--gray-4);
-        font-size: 13px;
-        font-weight: 400;
-        margin-bottom: 10px;
-    }
-
-    .job-description {
-        color: var(--gray-5);
-        font-size: 14px;
-        line-height: 1.65;
+    .certificates-grid {
+    /* Medium screens */
+    @media (max-width: 1100px) {
+        .awards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
 
     .certificates-grid {
-        display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-}
-.certificates-grid {
-  /* Medium screens */
-@media (max-width: 1100px) {
-    .awards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
- .certificates-grid {
-/* Shorter / smaller screens */
-   @media (max-width: 700px) {
-    .awards-grid {
-        grid-template-columns: 1fr;
-    }
-}
-        .certificate {
-        padding: 30px;
-        text-align: center;
-        border-radius: var(--radius-lg);
-    }
-
-    .certificate-title {
-        font-size: 16px;
-        font-weight: 500;
-        color: var(--black);
-        margin-bottom: 10px;
-    }
-
-    .certificate-subtitle {
-        font-size: 13px;
-        color: var(--gray-4);
-        line-height: 1.6;
-    }
-
-    .certificate p {
-        color: var(--gray-5) !important;
-    }
-
-    .about-content {
-        max-width: 900px;
-        padding: 36px;
-        border-radius: var(--radius-lg);
-        line-height: 1.8;
-        color: var(--gray-5);
-        font-size: 16px;
-    }
-
-    .contact-section {
-        background: var(--white);
-    }
-
-    .contact-container {
-        max-width: 760px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0;
-    }
-
-    .contact-intro {
-        text-align: center;
-        margin-bottom: 50px;
-    }
-
-    .contact-intro h3 {
-        font-size: 15px;
-        color: var(--gray-4);
-        text-transform: uppercase;
-        letter-spacing: 0.7px;
-        margin-bottom: 10px;
-        font-weight: 500;
-    }
-
-    .contact-intro p {
-        font-size: 38px;
-        line-height: 1.1;
-        font-weight: 500;
-        color: var(--black);
-        letter-spacing: -1px;
-    }
-
-    .contact-stack {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-        width: 100%;
-    }
-
-    .contact-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        text-align: center;
-        padding: 26px;
-        border: 1px solid var(--gray-2);
-        background: var(--gray-1);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-soft);
-    }
-
-    .contact-icon {
-        width: 46px;
-        height: 46px;
-        background: var(--white);
-        border: 1px solid var(--gray-2);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--black);
-        font-size: 18px;
-        transition: all 0.3s ease;
-    }
-
-    .contact-item:hover .contact-icon {
-        background: var(--black);
-        color: var(--white);
-        border-color: var(--black);
-    }
-
-    .contact-item h3 {
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--black);
-        text-transform: capitalize;
-        letter-spacing: 0;
-        margin: 0;
-    }
-
-    .contact-item a {
-        color: var(--gray-5);
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 400;
-        transition: opacity 0.3s ease;
-    }
-
-    .contact-item a:hover {
-        opacity: 0.65;
-    }
-
-
-        /* ---------- Refined contact UI ---------- */
-        #contact {
-            padding-top: 96px;
-            padding-bottom: 104px;
-            background:
-                radial-gradient(circle at 50% 0%, #f4f5f7 0, #ffffff 46%);
+    /* Shorter / smaller screens */
+    @media (max-width: 700px) {
+        .awards-grid {
+            grid-template-columns: 1fr;
         }
-
-        #contact .contact-container {
-            max-width: 980px;
-        }
-
-        #contact .contact-intro {
-            margin-bottom: 42px;
-        }
-
-        #contact .contact-intro h3 {
-            margin-bottom: 12px;
-        }
-
-        #contact .contact-intro p {
-            font-size: 42px;
-            line-height: 1.1;
-            letter-spacing: -1.4px;
-        }
-
-        #contact .contact-stack {
-            max-width: 900px;
-            gap: 16px;
-        }
-
-        #contact .contact-item {
-            position: relative;
-            min-height: 150px;
-            padding: 26px 22px;
-            background: linear-gradient(145deg, #fafafa, #f3f4f6);
-            border: 1px solid var(--gray-2);
+    }
+            .certificate {
+            padding: 30px;
+            text-align: center;
             border-radius: var(--radius-lg);
-            box-shadow: 0 8px 28px rgba(25, 30, 35, 0.06);
-            overflow: hidden;
         }
 
-        #contact .contact-item::after {
-            content: "";
-            position: absolute;
-            width: 110px;
-            height: 110px;
-            top: -65px;
-            right: -55px;
-            border-radius: 50%;
-            background: rgba(255,255,255,.75);
-            pointer-events: none;
-        }
-
-        #contact .contact-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: rgba(255,255,255,.9);
-            border: 1px solid var(--gray-2);
-            box-shadow: 0 4px 12px rgba(25,30,35,.05);
-            font-size: 17px;
-        }
-
-        #contact .contact-item h3 {
-            margin: 0;
-            font-size: 13px;
+        .certificate-title {
+            font-size: 16px;
             font-weight: 500;
-            letter-spacing: .8px;
-            text-transform: uppercase;
-            color: var(--gray-4);
-        }
-
-        #contact .contact-item a {
-            max-width: 100%;
             color: var(--black);
-            font-size: 14px;
-            font-weight: 400;
-            overflow-wrap: anywhere;
+            margin-bottom: 10px;
         }
 
-        #contact .contact-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 34px rgba(25, 30, 35, .10);
+        .certificate-subtitle {
+            font-size: 13px;
+            color: var(--gray-4);
+            line-height: 1.6;
         }
 
-        #contact .contact-item:hover .contact-icon {
+        .certificate p {
+            color: var(--gray-5) !important;
+        }
+
+        .about-content {
+            max-width: 900px;
+            padding: 36px;
+            border-radius: var(--radius-lg);
+            line-height: 1.8;
+            color: var(--gray-5);
+            font-size: 16px;
+        }
+
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-container {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-intro h3 {
+            font-size: 15px;
+            color: var(--gray-4);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .contact-intro p {
+            font-size: 38px;
+            line-height: 1.1;
+            font-weight: 500;
+            color: var(--black);
+            letter-spacing: -1px;
+        }
+
+        .contact-stack {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            width: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+            padding: 26px;
+            border: 1px solid var(--gray-2);
+            background: var(--gray-1);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--white);
+            border: 1px solid var(--gray-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
             background: var(--black);
             color: var(--white);
             border-color: var(--black);
-            transform: translateY(-1px);
+        }
+
+        .contact-item h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--black);
+            text-transform: capitalize;
+            letter-spacing: 0;
+            margin: 0;
+        }
+
+        .contact-item a {
+            color: var(--gray-5);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.65;
+        }
+
+
+            /* ---------- Refined contact UI ---------- */
+            #contact {
+                padding-top: 96px;
+                padding-bottom: 104px;
+                background:
+                    radial-gradient(circle at 50% 0%, #f4f5f7 0, #ffffff 46%);
+            }
+
+            #contact .contact-container {
+                max-width: 980px;
+            }
+
+            #contact .contact-intro {
+                margin-bottom: 42px;
+            }
+
+            #contact .contact-intro h3 {
+                margin-bottom: 12px;
+            }
+
+            #contact .contact-intro p {
+                font-size: 42px;
+                line-height: 1.1;
+                letter-spacing: -1.4px;
+            }
+
+            #contact .contact-stack {
+                max-width: 900px;
+                gap: 16px;
+            }
+
+            #contact .contact-item {
+                position: relative;
+                min-height: 150px;
+                padding: 26px 22px;
+                background: linear-gradient(145deg, #fafafa, #f3f4f6);
+                border: 1px solid var(--gray-2);
+                border-radius: var(--radius-lg);
+                box-shadow: 0 8px 28px rgba(25, 30, 35, 0.06);
+                overflow: hidden;
+            }
+
+            #contact .contact-item::after {
+                content: "";
+                position: absolute;
+                width: 110px;
+                height: 110px;
+                top: -65px;
+                right: -55px;
+                border-radius: 50%;
+                background: rgba(255,255,255,.75);
+                pointer-events: none;
+            }
+
+            #contact .contact-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 14px;
+                background: rgba(255,255,255,.9);
+                border: 1px solid var(--gray-2);
+                box-shadow: 0 4px 12px rgba(25,30,35,.05);
+                font-size: 17px;
+            }
+
+            #contact .contact-item h3 {
+                margin: 0;
+                font-size: 13px;
+                font-weight: 500;
+                letter-spacing: .8px;
+                text-transform: uppercase;
+                color: var(--gray-4);
+            }
+
+            #contact .contact-item a {
+                max-width: 100%;
+                color: var(--black);
+                font-size: 14px;
+                font-weight: 400;
+                overflow-wrap: anywhere;
+            }
+
+            #contact .contact-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 14px 34px rgba(25, 30, 35, .10);
+            }
+
+            #contact .contact-item:hover .contact-icon {
+                background: var(--black);
+                color: var(--white);
+                border-color: var(--black);
+                transform: translateY(-1px);
+            }
+
+            @media (max-width: 768px) {
+                #contact .contact-intro p {
+                    font-size: 34px;
+                }
+
+                #contact .contact-stack {
+                    grid-template-columns: 1fr;
+                    max-width: 520px;
+                }
+            }
+
+            @media (max-width: 470px) {
+                #contact .contact-intro p {
+                    font-size: 31px;
+                }
+            }
+
+    footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 400;
+    width: 600px; /* Set a specific width */
+    margin: 0 auto; /* Centers the block element */
+    }
+
+
+
+
+
+        @media (max-width: 900px) {
+            .landing-projects .projects-grid {
+                grid-template-columns: repeat(2, 345px);
+                max-width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .landing-projects .projects-grid {
+                grid-template-columns: 345px;
+                max-width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .landing-projects .projects-grid {
+                grid-template-columns: minmax(0, 345px);
+                width: 100%;
+                max-width: 100%;
+                gap: 24px;
+            }
+
+            .landing-projects .project-card {
+                width: 345px;
+                max-width: calc(100vw - 48px);
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+
+        
+        /* ---------- Centered portfolio treatment ---------- */
+        .section-intro {
+            max-width: 680px;
+            margin: -18px auto 38px;
+            text-align: center;
+            color: var(--gray-5);
+            font-size: 17px;
+            line-height: 1.55;
+            font-weight: 300;
+        }
+
+        #skills {
+            text-align: center;
+        }
+
+        .skills-showcase {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .skills-panel {
+            padding: 30px;
+            border: 1px solid var(--gray-2);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(145deg, #fafafa, #f3f4f6);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+
+        .skills-panel.tools-panel {
+            grid-column: 1 / -1;
+        }
+
+        .skills-panel-label {
+            margin-bottom: 22px;
+            color: var(--gray-4);
+            font-size: 13px;
+            line-height: 1;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .skill-pills span {
+            padding: 9px 15px;
+            border: 1px solid #e1e3e6;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.75);
+            color: #26282b;
+            font-size: 14px;
+            font-weight: 400;
+            box-shadow: 0 2px 7px rgba(25,30,35,0.035);
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .tool-item {
+            padding: 18px 12px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.72);
+            border: 1px solid #e4e5e7;
+        }
+
+        .tool-item strong {
+            display: block;
+            color: var(--black);
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .tool-item small {
+            display: block;
+            color: var(--gray-4);
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 300;
+        }
+
+        /* Center all lower-page content */
+        section:not(#skills) {
+            text-align: center;
+        }
+
+        section h2 {
+            text-align: center;
+        }
+
+        .experience-timeline {
+            max-width: 980px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .experience-item {
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* ---------- About photo ---------- */
+        .about-layout {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            gap: 28px;
+            align-items: center;
+        }
+
+        .about-photo {
+            width: 270px;
+            height: 320px;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--gray-2);
+            background: linear-gradient(145deg, #eceef0, #fafafa);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-4);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-layout .about-content {
+            max-width: none;
+        }
+
+        /* ---------- Better contact UX ---------- */
+        #contact {
+            padding-bottom: 100px;
+        }
+
+        .contact-container {
+            max-width: 900px;
+        }
+
+        .contact-stack {
+            max-width: 760px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            min-height: 155px;
+            justify-content: center;
+            padding: 24px 18px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(25,30,35,0.10);
+        }
+
+        .contact-item a {
+            overflow-wrap: anywhere;
         }
 
         @media (max-width: 768px) {
-            #contact .contact-intro p {
-                font-size: 34px;
+            .skills-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-panel.tools-panel {
+                grid-column: auto;
+            }
+
+            .tool-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-layout {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+
+            .about-photo {
+                width: 220px;
+                height: 260px;
+            }
+
+            .about-layout .about-content {
+                width: 100%;
+            }
+
+            .contact-stack {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 470px) {
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- Global responsive fixes ---------- */
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        section {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        section h2 {
+            text-align: center;
+        }
+
+        /* Keep the landing area aligned with the rest of the page */
+        .landing {
+            width: auto;
+            max-width: none;
+        }
+
+        /* Contact: consistent section width and responsive cards */
+        #contact {
+            width: 100%;
+            max-width: 100%;
+            padding-left: 5.5%;
+            padding-right: 5.5%;
+        }
+
+        #contact .contact-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        #contact .contact-stack {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 768px) {
+            .landing {
+                margin-left: 16px;
+                margin-right: 16px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            section {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            #contact {
+                padding-left: 16px;
+                padding-right: 16px;
             }
 
             #contact .contact-stack {
                 grid-template-columns: 1fr;
                 max-width: 520px;
             }
-        }
 
-        @media (max-width: 470px) {
-            #contact .contact-intro p {
-                font-size: 31px;
+            #contact .contact-item {
+                width: 100%;
+                min-width: 0;
+            }
+
+            #contact .contact-item a {
+                max-width: 100%;
             }
         }
 
-  footer {
-  text-align: center;
-  padding: 40px;
-  font-size: 13px;
-  font-weight: 400;
-  width: 600px; /* Set a specific width */
-  margin: 0 auto; /* Centers the block element */
-}
+        </style>
+
+    <style id="requested-hero-and-card-refinements">
+    /* Refined hero hierarchy */
+    .hero h1{
+    font-size:clamp(28px,5.2vw,40px)!important;
+    line-height:1.06!important;
+    letter-spacing:-3.2px!important;
+    margin-bottom:22px!important;
+    }
+    .hero .subtitle{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    gap:2px!important;
+    margin:0 auto 14px!important;
+    font-size:26px!important;
+    line-height:1.18!important;
+    font-weight:500!important;
+    letter-spacing:-.7px!important;
+    color:#292d33!important;
+    }
+    .hero-name{display:block!important}
+    .hero-role{
+    display:block!important;
+    font-size:17px!important;
+    line-height:1.35!important;
+    font-weight:400!important;
+    letter-spacing:0!important;
+    color:#777e88!important;
+    }
+    .hero-location{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:7px!important;
+    margin:0 auto!important;
+    padding:7px 13px!important;
+    border:1px solid #e3e6ea!important;
+    border-radius:999px!important;
+    background:rgba(255,255,255,.72)!important;
+    color:#626974!important;
+    font-size:12px!important;
+    font-weight:500!important;
+    letter-spacing:.2px!important;
+    }
+    .hero-location i{font-size:11px!important;color:#737b86!important}
+    .hero .tagline{display:none!important}
+    /* Remove fine divider/border treatments from project cards and image panels. */
+    .landing-projects .project-card{border:0!important}
+    .landing-projects .project-card-media{border:0!important}
+    .landing-projects .project-card-content{border:0!important}
+    @media(max-width:560px){
+    .hero h1{font-size:clamp(28px,8vw,40px)!important;letter-spacing:0px!important}
+    .hero h2{font-size:clamp(20px,8.5vw,28px);letter-spacing:-2.2px}
+    .hero .subtitle{font-size:23px!important}
+    .hero-role{font-size:16px!important}
+    }
+    </style>
+
+    </head>
+    <body>
+
+    <!-- Navigation + Hero + Projects: merged landing area -->
+        <!-- Sticky portfolio navigation -->
+        <nav class="site-nav" aria-label="Primary navigation">
+            <a href="index.html" class="logo">JW</a>
+            <div class="nav-divider" aria-hidden="true"></div>
+            <div class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#resume">Resume</a>
+                <a href="#about">About Me</a>
+                <a class="nav-contact" href="#contact">Get In Touch <span aria-hidden="true">↗</span></a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" type="button">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-mobile" id="navMobile">
+                <a href="#projects">Projects</a>
+                <a href="#resume">Resume</a>
+                <a href="#about">About Me</a>
+                <a class="nav-contact" href="#contact">Get In Touch <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+
+    <div class="landing">
 
 
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="subtitle"><span class="hero-name">Hi I'm <br> Janhavi Waikar</span></h1> <p><span class="hero-role">Product Designer</span></p> 
+                <br> 
+                <h1>Crafting Agentic AI &amp; Data-Driven Solutions</h1>
+                <p><span class="hero-role">Designing agentic AI experiences that streamline data ingestion across complex, large-scale data workflows.</span></p><br>
+                
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="landing-projects" id="projects">
+            <div class="projects-grid">
+                <a class="project-link" href="project-solving-chaos-agentic-chat.html">
+                    <article class="project-card">
+                        <div class="project-card-media project-chaos" aria-hidden="true"></div>
+                        <div class="project-card-content">
+                            <h3>Unified AI Workspace for Financial Analysts</h3>
+                        </div>
+                    </article>
+                </a>
+
+                <a class="project-link" href="project-dls-creation.html">
+                    <article class="project-card">
+                        <div class="project-card-media project-dls" aria-hidden="true"></div>
+                        <div class="project-card-content">
+                            <h3>Design Language System Creation</h3>
+                        </div>
+                    </article>
+                </a>
+                
+                <a class="project-link" href="project-quick-solutions.html">
+                    <article class="project-card">
+                        <div class="project-card-media project-daily-apps" aria-hidden="true"></div>
+                        <div class="project-card-content">
+                            <h3>Quick Solutions for Daily Apps</h3>
+                        </div>
+                    </article>
+                </a>
+
+    <!--
+                <a class="project-link" href="project-etl-designer.html">
+                    <div class="project-card project-etl">
+                        <div class="project-card-content">
+                            <h3>Extract-Transform-Load Designer</h3>
+                        </div>
+                    </div>
+                </a>
+    -->
+            </div>
+        </div>
+    </div>
+
+    <!-- How I Do The Magic -->
+    <!-- Process Section -->
+    <section id="process" style="padding:80px 0; background:#fff; border-bottom:1px solid #e8eaed; position:relative; overflow:hidden;">
+
+        <!-- Soft dotted texture -->
+        <div class="process-dot-field" aria-hidden="true"></div>
+
+        <!-- Section Header -->
+        <div class="process-heading-wrap" style="text-align:center;margin-bottom:64px;position:relative;z-index:1;padding:0 40px;">
+            <p style="font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:#8a92a2;margin-bottom:14px;">My Process</p>
+            <h2 style="font-family:'Outfit',sans-serif;font-size:32px;font-weight:700;color:#1a1a1a;letter-spacing:-0.5px;margin-bottom:14px;line-height:1.2;">How I do the magic</h2>
+            <p style="font-family:'Outfit',sans-serif;font-size:18px;color:#6c7481;font-weight:400;max-width:620px;margin:0 auto;line-height:1.6;">Turning complex requirements into thoughtful, validated, high-quality product experiences.</p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="process-grid">
+
+            <!-- Card 1 -->
+            <div class="pcard" style="--rot:-2.2deg;">
+                <div class="pcard-number">01</div>
+                <div class="pcard-white">
+                    <div class="pcard-title">Stakeholder meeting</div>
+                </div>
+                <div class="pcard-gray">
+                    <p class="pcard-desc">Get the requirements of features and define a clear release scope.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="pcard" style="--rot:1.8deg;margin-top:32px;">
+                <div class="pcard-number">02</div>
+                <div class="pcard-white">
+                    <div class="pcard-title">Thorough research</div>
+                </div>
+                <div class="pcard-gray">
+                    <p class="pcard-desc">Interact with internal analysts for domain understanding and stay aligned with market trends.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="pcard" style="--rot:-1.4deg;">
+                <div class="pcard-number">03</div>
+                <div class="pcard-white">
+                    <div class="pcard-title">Quick iteration</div>
+                </div>
+                <div class="pcard-gray">
+                    <p class="pcard-desc">Use AI for rapid UI development and get concept clarity fast.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="pcard" style="--rot:2.1deg;">
+                <div class="pcard-number">04</div>
+                <div class="pcard-white">
+                    <div class="pcard-title">UX detailing</div>
+                </div>
+                <div class="pcard-gray">
+                    <p class="pcard-desc">Have immersive team discussions to validate the UX approach and decisions before hand-off.</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="pcard" style="--rot:-1.8deg;margin-top:32px;">
+                <div class="pcard-number">05</div>
+                <div class="pcard-white">
+                    <div class="pcard-title">UI enhancements</div>
+                </div>
+                <div class="pcard-gray">
+                    <p class="pcard-desc">Make UI changes directly on our product via Cursor to save time and increase accuracy & quality.</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="pcard" style="--rot:1.2deg;">
+                <div class="pcard-number">06</div>
+                <div class="pcard-white">
+                    <div class="pcard-title">User testing</div>
+                </div>
+                <div class="pcard-gray">
+                    <p class="pcard-desc">Once deployed to UAT, get detailed feedback from users and enhance further for a seamless experience.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Caveat:wght@700&display=swap');
 
 
+            /* Keep the process heading visually consistent with all portfolio section headings */
+            #process > div[style*="text-align:center"] h2 {
+                font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+                font-size: 42px !important;
+                font-weight: 500 !important;
+                line-height: 1.1 !important;
+                letter-spacing: -1.4px !important;
+                color: var(--black) !important;
+                margin-bottom: 14px !important;
+            }
 
+            #process > div[style*="text-align:center"] {
+                max-width: 680px;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .process-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px 32px;
+                max-width: 1100px;
+                margin: 0 auto;
+                position: relative;
+                z-index: 1;
+                padding: 20px 40px 20px;
+            }
+
+            .pcard {
+                background: #ffffff;
+                border-radius: 14px;
+                box-shadow: 0 6px 28px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+                position: relative;
+                transform: rotate(var(--rot));
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                overflow: visible;
+                display: flex;
+                flex-direction: column;
+                height: fit-content; 
+                width: fit-content;
+            }
+
+            .pcard:hover {
+                transform: rotate(0deg) translateY(-6px);
+                box-shadow: 0 16px 48px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.07);
+            }
+
+            .pcard-number {
+                font-family: 'Caveat', cursive;
+                font-size: 28px;
+                font-weight: 300;
+                color: #c8cdd8;
+                padding: 24px 24px 0 24px;
+            }
+
+            .pcard-white {
+                padding: 10px 24px 16px 24px;
+            }
+
+            .pcard-title {
+                font-family: 'Outfit', sans-serif;
+                font-size: 18px;
+                font-weight: 500;
+                color: #1a1a1a;
+                line-height: 1.3;
+            }
+
+            .pcard-gray {
+                background: #f2f3f5;
+                border-radius: 10px;
+                margin: 0 14px 14px 14px;
+                padding: 14px 16px;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                height: auto; 
+                width: fit-content;;
+            }
+
+            .pcard-desc {
+                font-family: 'Outfit', sans-serif;
+                font-size: 13.5px;
+                color: #6c7481;
+                line-height: 1.65;
+            }
+
+            @media (max-width: 960px) {
+                .process-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .pcard { margin-top: 0 !important; }
+            }
+
+            @media (max-width: 560px) {
+                .process-grid {
+                    grid-template-columns: 1fr;
+                    padding: 20px 24px;
+                }
+            }
+        </style>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="resume">
+        <h2>Experience & Education</h2>
+        <br>
+    
+
+        <div class="resume-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 60px;">
+            <!-- Job 1 -->
+            <div class="resume-card experience-card">
+                <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Full-time</div>
+                <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Acuity Analytics</div>
+                <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Mar 2025 - Present</div>
+                <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">Led UX design for AI conversational platform (10+ MFEs). Designed Agentic AI solution reducing manual effort by 70%. Led Asset Management product for 200+ users with 40%+ efficiency gains.</p>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="resume-card experience-card">
+                <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Internship</div>
+                <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Acuity Analytics</div>
+                <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Sep 2024 - Mar 2025</div>
+                <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">Worked on design system & accessibility features. Conducted 12 user interviews on 2 major AI financial projects. Delivered complete designs with prototypes.</p>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="resume-card experience-card">
+                <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Internship</div>
+                <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Mondelēz International</div>
+                <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Jun 2024 - Sep 2024</div>
+                <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">Designed 50+ visual assets for Mobile CoE & Digital Services. Produced 20+ interactive stories for 5,000+ users. Delivered 100% on-time creative solutions.</p>
+            </div>
+
+            <!-- Education 1 -->
+            <div class="resume-card education-card">
+                <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  P.G. Diploma • 88%</div>
+                <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Design & Innovation</div>
+                <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2023-2024</div>
+                <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">Indian School of Design and Innovation | Atlas Skilltech University (Parsons-New York), Mumbai</p>
+            </div>
+
+            <!-- Education 2 -->
+            <div class="resume-card education-card">
+                <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  MBA • 85.6%</div>
+                <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Marketing & HR</div>
+                <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2021-2023</div>
+                <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">International Institute of Professional Studies, Devi Ahilya Vishwa Vidyalaya, Indore</p>
+            </div>
+
+            <!-- Education 3 -->
+            <div class="resume-card education-card">
+                <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  BBA • 71.4%</div>
+                <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Management Science</div>
+                <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2018-2021</div>
+                <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">International Institute of Professional Studies, Devi Ahilya Vishwa Vidyalaya, Indore</p>
+            </div>
+        </div>
+    <div class="resume-btn-wrapper">
+    <a href="Resume - Janhavi Waikar.pdf" download="Resume - Janhavi Waikar.pdf" class="download-btn">
+        <svg class="download-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2v11m0 0l-4-4m4 4l4-4M4 20h16"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+        Download Resume
+    </a>
+    </div>
+
+    <style>
+    .resume-btn-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .download-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        height: 40px;
+        padding: 0 24px;
+        border-radius: 6px;
+        box-sizing: border-box;
+
+        background-color: #333333;
+        color: #ffffff;
+
+        font-family: outfit, sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        text-decoration: none;
+
+        box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.08),
+        0 1px 2px rgba(0, 0, 0, 0.04);
+
+        cursor: pointer;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .download-icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .download-btn:hover {
+        background-color: #222222;
+        box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.12),
+        0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .download-btn:active {
+        background-color: #444444;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    </style>
+        <style>
+            .resume-grid {
+                width: 100%;
+                max-width: 1200px;
+                margin-left: auto;
+                margin-right: auto;
+                align-items: stretch;
+            }
+
+            .resume-grid > div {
+                min-width: 0;
+                text-align: center;
+            }
+
+            @media (max-width: 1024px) {
+                .resume-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                }
+            }
+
+            @media (max-width: 640px) {
+                .resume-grid {
+                    grid-template-columns: 1fr !important;
+                    gap: 16px !important;
+                    margin-bottom: 40px !important;
+                }
+            }
+        </style>
+        
+        
+
+        <style>
+            @media (max-width: 1024px) {
+                [style*="grid-template-columns: repeat(3"] {
+                    grid-template-columns: repeat(2, 1fr) !important;
+                }
+            }
+            @media (max-width: 640px) {
+                [style*="grid-template-columns: repeat(3"] {
+                    grid-template-columns: 1fr !important;
+                }
+            }
+        </style>
+    </section>
+
+    <!-- Awards & Recognition Section -->
+    <section>
+        <h2>Awards & Recognition</h2>
+        <div class="awards-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1200px; width: 100%; margin: 0 auto; justify-items: stretch;">
+    
+            <!-- Digi-Star Award -->
+            <a href="certificate-digi-star.png" target="_blank" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.3s ease; height: 100%;" onmouseover="this.style.boxShadow='0 12px 40px rgba(25, 30, 35, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='var(--shadow-soft)'; this.style.transform='translateY(0)'">
+                    <img src="certificate-digi-star.png" alt="Digi-Star Award" style="width: 100%; height: 240px; object-fit: cover; display: block;">
+                    <div style="padding: 20px;">
+                        <div style="font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px;">Acuity Digi-Star Award</div>
+                        <div style="font-size: 12px; color: var(--gray-4);">Q2 2025 • Acuity Analytics</div>
+                        <p style="font-size: 13px; color: var(--cool-gray-5); margin-top: 12px; line-height: 1.6;">
+                    Awarded for high level of tech proficiency and contributions to technological innovations during internship and transition to full-time.
+                </p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Extra Miler Award -->
+            <a href="certificate-extra-miler.png" target="_blank" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.3s ease; height: 100%;" onmouseover="this.style.boxShadow='0 12px 40px rgba(25, 30, 35, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='var(--shadow-soft)'; this.style.transform='translateY(0)'">
+                    <img src="certificate-extra-miler.png" alt="Extra Miler Award" style="width: 100%; height: 240px; object-fit: cover; display: block;">
+                    <div style="padding: 20px;">
+                        <div style="font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px;">Extra Miler Award</div>
+                        <div style="font-size: 12px; color: var(--gray-4);">Q2 2026 • Acuity Analytics</div>
+                        <p style="font-size: 13px; color: var(--cool-gray-5); margin-top: 12px; line-height: 1.6;">
+                    Recognized for proactively contributing to frontend implementation using Cursor, bridging the gap between design and engineering through AI-assisted UI development.
+                </p>
+                    </div>
+                </div>
+            </a>
+        <!--  cricket -->
+            <a href="cricket-photo.jpeg.jpeg" target="_blank" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.3s ease; height: 100%;" onmouseover="this.style.boxShadow='0 12px 40px rgba(25, 30, 35, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='var(--shadow-soft)'; this.style.transform='translateY(0)'">
+                    <img src="cricket-photo.jpeg.jpeg" alt="Best Cricket Play (Women)" style="width: 100%; height: 240px; object-fit: cover; display: block;">
+                    <div style="padding: 20px;">
+                        <div style="font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px;">Best Cricket Play (Women)</div>
+                        <div style="font-size: 12px; color: var(--gray-4);">2026 • Acuity Analytics</div>
+                        <p style="font-size: 13px; color: var(--cool-gray-5); margin-top: 12px; line-height: 1.6;">
+                    For best women cricket player on the field during our Cricket Fever Tournament.
+                </p>
+                    </div>
+                </div>
+            </a>
+            <!--  badminton -->
+            <a href="badminton-photo.jpg" target="_blank" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.3s ease; height: 100%;" onmouseover="this.style.boxShadow='0 12px 40px rgba(25, 30, 35, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='var(--shadow-soft)'; this.style.transform='translateY(0)'">
+                    <img src="badminton-photo.jpg" alt="Badminton Mixed Doubles" style="width: 100%; height: 240px; object-fit: cover; display: block;">
+                    <div style="padding: 20px;">
+                        <div style="font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px;">Badminton Mixed Doubles</div>
+                        <div style="font-size: 12px; color: var(--gray-4);">2026 • Acuity Analytics</div>
+                        <p style="font-size: 13px; color: var(--cool-gray-5); margin-top: 12px; line-height: 1.6;">
+                    Secured Second place in Mixed Doubles Badminton Tournament.
+                </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <style>
+            .awards-grid > a {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .awards-grid > a > div {
+                width: 100%;
+                height: 100%;
+            }
+
+            @media (max-width: 1100px) {
+                .awards-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                    max-width: 900px !important;
+                }
+            }
+
+            @media (max-width: 640px) {
+                .awards-grid {
+                    grid-template-columns: 1fr !important;
+                    max-width: 420px !important;
+                    gap: 18px !important;
+                }
+
+                .awards-grid img {
+                    height: 220px !important;
+                }
+            }
+        </style>
+    </section>
+    <!-- About Section -->
+        <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 1100px; margin: 0 auto;">
+            
+            <!-- Photo -->
+            <div style="background: var(--white); overflow: hidden; padding: 0; justify-self: center; width: 100%; max-width: 400px;">
+                <img src="janhavi-photo.png" alt="Janhavi Waikar" style="width: 100%; height: auto; display: block; object-fit: cover;">
+            </div>
+
+            <!-- Content -->
+            <div>
+                <p style="font-size: 15px; color: var(--gray-5); line-height: 1.8; margin-bottom: 16px;">I’m a UX designer driven by curiosity, creativity, and a love for experiences. From travelling across countries, riding through mountains, and soaking up beaches to painting, theatre, music, photography, cooking, and dancing, every passion has taught me to see the world differently.</p>
+                <p style="font-size: 15px; color: var(--gray-5); line-height: 1.8; margin-bottom: 16px;">Travel makes me observant, theatre makes me empathetic, music teaches me rhythm, and art makes me experiment. These experiences help me understand people, notice details, embrace different perspectives, and think beyond the obvious.</p>
+                <p style="font-size: 15px; color: var(--gray-5); line-height: 1.8;">I bring all of that into my design process — <strong>creating experiences that are not just usable, but meaningful, human, and memorable.</strong></p>
+            </div>
+        </div>
+
+        <style>
+            @media (max-width: 960px) {
+                [style*="grid-template-columns: 1fr 1fr"] {
+                    grid-template-columns: 1fr !important;
+                    gap: 40px !important;
+                }
+            }
+        </style>
+    </section>
+
+        
+        <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-intro">
+                <p class="contact-eyebrow">Seems Like a Fit?</p>
+                <h2>Get in Touch</h2>
+            </div>
+            
+            <div class="contact-stack">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <a href="mailto:janhaviwaikar66@gmail.com">janhaviwaikar66@gmail.com</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Phone</h3>
+                    <a href="tel:+917869479552">+91 7869479552</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://linkedin.com/in/janhaviWaikar" target="_blank">linkedin.com/in/janhaviWaikar</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-behance"></i>
+                    </div>
+                    <h3>Behance</h3>
+                    <a href="https://behance.net/janhaviWaikar" target="_blank">behance.net/janhaviWaikar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Janhavi Waikar. All rights reserved.</p>
+    </footer>
+
+    <script>
+    (function(){
+    const button = document.getElementById('hamburger');
+    const menu = document.getElementById('navMobile');
+    if(!button || !menu) return;
+
+    button.addEventListener('click',()=>{
+        const open = menu.classList.toggle('active');
+        button.classList.toggle('is-active', open);
+        button.setAttribute('aria-expanded', String(open));
+    });
+
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+        menu.classList.remove('active');
+        button.classList.remove('is-active');
+        button.setAttribute('aria-expanded','false');
+    }));
+
+    document.addEventListener('click',event=>{
+        if(!event.target.closest('.site-nav')){
+        menu.classList.remove('active');
+        button.classList.remove('is-active');
+        button.setAttribute('aria-expanded','false');
+        }
+    });
+    })();
+    </script>
+
+
+    <style id="final-portfolio-fixes">
+    /* =========================================================
+    FINAL PORTFOLIO POLISH
+    Authoritative overrides for typography, project cards,
+    section headings and contact UI.
+    ========================================================= */
+
+    /* ---------- Type system ---------- */
+    html, body,
+    body button,
+    body input,
+    body textarea,
+    body select,
+    body option {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    }
+
+    body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not(.fad) {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* ---------- Consistent section headings ---------- */
+    section > h2,
+    #process .process-heading-wrap h2 {
+        width: min(680px, 100%);
+        max-width: 680px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 0 !important;
+        margin-bottom: 42px !important;
+        text-align: center !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 42px !important;
+        line-height: 1.1 !important;
+        font-weight: 500 !important;
+        letter-spacing: -1.4px !important;
+        color: var(--black) !important;
+    }
+
+    #process .process-heading-wrap {
+        width: min(680px, calc(100% - 48px));
+        max-width: 680px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-bottom: 52px !important;
+    }
+
+    #process .process-heading-wrap p:first-child {
+        margin: 0 0 12px !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
+        font-weight: 600 !important;
+        letter-spacing: 2.5px !important;
+        text-transform: uppercase !important;
+        color: #8a92a2 !important;
+    }
+
+    #process .process-heading-wrap h2 {
+        margin-bottom: 14px !important;
+    }
+
+    #process .process-heading-wrap p:last-child {
+        max-width: 620px !important;
+        margin: 0 auto !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 18px !important;
+        line-height: 1.6 !important;
+        font-weight: 400 !important;
+        color: #6c7481 !important;
+    }
+
+    /* ---------- Project cards: media and text are one card ---------- */
+    .landing-projects .projects-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 345px) !important;
+        gap: 20px !important;
+        width: 100% !important;
+        max-width: 1075px !important;
+        margin: 0 auto !important;
+        justify-content: center !important;
+        align-items: start !important;
+    }
+
+    .landing-projects .project-link {
+        display: block !important;
+        width: 345px !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        text-decoration: none !important;
+        color: inherit !important;
+    }
+
+    .landing-projects .project-card {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 345px !important;
+        max-width: 100% !important;
+        height: 330px !important;
+        min-height: 330px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        
+        border-radius: var(--radius-md) !important;
+        background: #fff !important;
+        box-shadow: 0 6px 22px rgba(25, 30, 35, 0.06) !important;
+        transform: translateZ(0) !important;
+        transition: transform .25s ease, box-shadow .25s ease !important;
+    }
+
+    .landing-projects .project-link:hover .project-card {
+        transform: translateY(-5px) !important;
+        box-shadow: 0 14px 34px rgba(25, 30, 35, 0.12) !important;
+    }
+
+    .landing-projects .project-card::before {
+        display: none !important;
+    }
+
+    .landing-projects .project-card-media {
+        display: block !important;
+        flex: 0 0 245px !important;
+        width: 100% !important;
+        height: 245px !important;
+        min-height: 245px !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: cover !important;
+        
+    }
+
+    .landing-projects .project-chaos {
+        background-image: url("chat.png") !important;
+    }
+
+    .landing-projects .project-daily-apps {
+        background-image: url("apps.png") !important;
+    }
+
+    .landing-projects .project-dls {
+        background-image: url("DLS.png") !important;
+    }
+
+    .landing-projects .project-card-content {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-height: 83px !important;
+        height: 83px !important;
+        margin: 0 !important;
+        padding: 14px 18px !important;
+        background: #fff !important;
+        border-top: 0 !important;
+    }
+
+    .landing-projects .project-card-content h3 {
+        width: 100% !important;
+        margin: 0 !important;
+        text-align: center !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 18px !important;
+        line-height: 1.3 !important;
+        font-weight: 400 !important;
+        letter-spacing: -0.35px !important;
+        color: var(--black) !important;
+        text-transform: none !important;
+    }
+
+    /* ---------- Contact section ---------- */
+    #contact {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 96px 5.5% 104px !important;
+        background:
+            radial-gradient(circle at 50% 0%, #f5f6f8 0%, #ffffff 48%) !important;
+    }
+
+    #contact .contact-container {
+        width: 100% !important;
+        max-width: 980px !important;
+        margin: 0 auto !important;
+    }
+
+    #contact .contact-intro {
+        width: min(680px, 100%) !important;
+        max-width: 680px !important;
+        margin: 0 auto 42px !important;
+        text-align: center !important;
+    }
+
+    #contact .contact-eyebrow {
+        margin: 0 0 12px !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+        font-weight: 500 !important;
+        letter-spacing: 1.5px !important;
+        text-transform: uppercase !important;
+        color: var(--gray-4) !important;
+    }
+
+    #contact .contact-intro h2 {
+        width: 100% !important;
+        max-width: 680px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 42px !important;
+        line-height: 1.1 !important;
+        font-weight: 500 !important;
+        letter-spacing: -1.4px !important;
+        color: var(--black) !important;
+    }
+
+    #contact .contact-stack {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        max-width: 920px !important;
+        margin: 0 auto !important;
+        gap: 16px !important;
+    }
+
+    #contact .contact-item {
+        position: relative !important;
+        display: grid !important;
+        grid-template-columns: 48px minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        column-gap: 15px !important;
+        align-items: center !important;
+        min-width: 0 !important;
+        min-height: 116px !important;
+        width: 100% !important;
+        padding: 20px 22px !important;
+        text-align: left !important;
+        background: linear-gradient(145deg, #fbfbfc, #f3f4f6) !important;
+        border: 1px solid var(--gray-2) !important;
+        border-radius: var(--radius-lg) !important;
+        box-shadow: 0 8px 24px rgba(25, 30, 35, 0.06) !important;
+        overflow: hidden !important;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease !important;
+    }
+
+    #contact .contact-item::after {
+        content: "→" !important;
+        position: absolute !important;
+        top: 50% !important;
+        right: 20px !important;
+        transform: translateY(-50%) translateX(4px) !important;
+        width: 28px !important;
+        height: 28px !important;
+        display: grid !important;
+        place-items: center !important;
+        border: 1px solid var(--gray-3) !important;
+        border-radius: 50% !important;
+        background: rgba(255,255,255,.75) !important;
+        color: var(--gray-5) !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 14px !important;
+        opacity: .65 !important;
+        transition: transform .25s ease, opacity .25s ease, background .25s ease !important;
+        pointer-events: none !important;
+    }
+
+    #contact .contact-item:hover {
+        transform: translateY(-4px) !important;
+        border-color: #dfe2e6 !important;
+        box-shadow: 0 14px 34px rgba(25, 30, 35, 0.10) !important;
+    }
+
+    #contact .contact-item:hover::after {
+        transform: translateY(-50%) translateX(0) !important;
+        opacity: 1 !important;
+        background: #fff !important;
+    }
+
+    #contact .contact-icon {
+        grid-row: 1 / span 2 !important;
+        width: 48px !important;
+        height: 48px !important;
+        margin: 0 !important;
+        display: grid !important;
+        place-items: center !important;
+        border-radius: 14px !important;
+        background: rgba(255,255,255,.92) !important;
+        border: 1px solid var(--gray-2) !important;
+        box-shadow: 0 4px 12px rgba(25,30,35,.05) !important;
+        color: var(--black) !important;
+        font-size: 17px !important;
+        transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease !important;
+    }
+
+    #contact .contact-item:hover .contact-icon {
+        background: var(--black) !important;
+        color: var(--white) !important;
+        border-color: var(--black) !important;
+        transform: translateY(-1px) !important;
+    }
+
+    #contact .contact-item h3 {
+        margin: 0 !important;
+        padding-right: 36px !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+        font-weight: 500 !important;
+        letter-spacing: 1px !important;
+        text-transform: uppercase !important;
+        color: var(--gray-4) !important;
+    }
+
+    #contact .contact-item a {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding-right: 36px !important;
+        color: var(--black) !important;
+        text-decoration: none !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 15px !important;
+        line-height: 1.4 !important;
+        font-weight: 400 !important;
+        overflow-wrap: anywhere !important;
+        transition: color .25s ease !important;
+    }
+
+    #contact .contact-item a:hover {
+        color: var(--gray-5) !important;
+        opacity: 1 !important;
+    }
+
+    /* ---------- Mobile: never allow cards to overflow the landing ---------- */
     @media (max-width: 900px) {
         .landing-projects .projects-grid {
-            grid-template-columns: repeat(2, 345px);
-            max-width: 100%;
-            justify-content: center;
+            grid-template-columns: repeat(2, 345px) !important;
+            max-width: 710px !important;
         }
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 780px) {
         .landing-projects .projects-grid {
-            grid-template-columns: 345px;
-            max-width: 100%;
-            justify-content: center;
+            grid-template-columns: minmax(0, 345px) !important;
+            max-width: 100% !important;
+        }
+
+        .landing-projects .project-link,
+        .landing-projects .project-card {
+            width: 100% !important;
+            max-width: 345px !important;
+            justify-self: center !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        section > h2,
+        #process .process-heading-wrap h2,
+        #contact .contact-intro h2 {
+            font-size: 34px !important;
+            letter-spacing: -1px !important;
+        }
+
+        #process .process-heading-wrap {
+            width: min(680px, calc(100% - 32px));
+            margin-bottom: 44px !important;
+        }
+
+        #process .process-heading-wrap p:last-child {
+            font-size: 16px !important;
+        }
+
+        #contact {
+            padding: 76px 16px 84px !important;
+        }
+
+        #contact .contact-stack {
+            grid-template-columns: 1fr !important;
+            max-width: 560px !important;
         }
     }
 
     @media (max-width: 560px) {
         .landing-projects .projects-grid {
-            grid-template-columns: minmax(0, 345px);
-            width: 100%;
-            max-width: 100%;
-            gap: 24px;
+            width: 100% !important;
+            max-width: 100% !important;
+            gap: 18px !important;
+        }
+
+        .landing-projects .project-link,
+        .landing-projects .project-card {
+            max-width: 100% !important;
         }
 
         .landing-projects .project-card {
-            width: 345px;
-            max-width: calc(100vw - 48px);
+            height: auto !important;
+            min-height: 0 !important;
         }
 
-        .hero h1 {
-            font-size: 34px;
-        }
-    }
-
-    
-    /* ---------- Centered portfolio treatment ---------- */
-    .section-intro {
-        max-width: 680px;
-        margin: -18px auto 38px;
-        text-align: center;
-        color: var(--gray-5);
-        font-size: 17px;
-        line-height: 1.55;
-        font-weight: 300;
-    }
-
-    #skills {
-        text-align: center;
-    }
-
-    .skills-showcase {
-        max-width: 980px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-    }
-
-    .skills-panel {
-        padding: 30px;
-        border: 1px solid var(--gray-2);
-        border-radius: var(--radius-lg);
-        background: linear-gradient(145deg, #fafafa, #f3f4f6);
-        box-shadow: var(--shadow-soft);
-        text-align: center;
-    }
-
-    .skills-panel.tools-panel {
-        grid-column: 1 / -1;
-    }
-
-    .skills-panel-label {
-        margin-bottom: 22px;
-        color: var(--gray-4);
-        font-size: 13px;
-        line-height: 1;
-        font-weight: 500;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-    }
-
-    .skill-pills {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 9px;
-    }
-
-    .skill-pills span {
-        padding: 9px 15px;
-        border: 1px solid #e1e3e6;
-        border-radius: 999px;
-        background: rgba(255,255,255,0.75);
-        color: #26282b;
-        font-size: 14px;
-        font-weight: 400;
-        box-shadow: 0 2px 7px rgba(25,30,35,0.035);
-    }
-
-    .tool-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-    }
-
-    .tool-item {
-        padding: 18px 12px;
-        border-radius: 14px;
-        background: rgba(255,255,255,0.72);
-        border: 1px solid #e4e5e7;
-    }
-
-    .tool-item strong {
-        display: block;
-        color: var(--black);
-        font-size: 16px;
-        font-weight: 500;
-        margin-bottom: 4px;
-    }
-
-    .tool-item small {
-        display: block;
-        color: var(--gray-4);
-        font-size: 12px;
-        line-height: 1.35;
-        font-weight: 300;
-    }
-
-    /* Center all lower-page content */
-    section:not(#skills) {
-        text-align: center;
-    }
-
-    section h2 {
-        text-align: center;
-    }
-
-    .experience-timeline {
-        max-width: 980px;
-        margin: 0 auto;
-        text-align: center;
-    }
-
-    .experience-item {
-        max-width: 760px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .about-content {
-        max-width: 900px;
-        margin: 0 auto;
-        text-align: center;
-    }
-
-    /* ---------- About photo ---------- */
-    .about-layout {
-        max-width: 980px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 270px minmax(0, 1fr);
-        gap: 28px;
-        align-items: center;
-    }
-
-    .about-photo {
-        width: 270px;
-        height: 320px;
-        border-radius: 28px;
-        overflow: hidden;
-        border: 1px solid var(--gray-2);
-        background: linear-gradient(145deg, #eceef0, #fafafa);
-        box-shadow: var(--shadow-soft);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--gray-4);
-        font-size: 14px;
-        font-weight: 300;
-    }
-
-    .about-photo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    .about-layout .about-content {
-        max-width: none;
-    }
-
-    /* ---------- Better contact UX ---------- */
-    #contact {
-        padding-bottom: 100px;
-    }
-
-    .contact-container {
-        max-width: 900px;
-    }
-
-    .contact-stack {
-        max-width: 760px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        margin: 0 auto;
-    }
-
-    .contact-item {
-        min-height: 155px;
-        justify-content: center;
-        padding: 24px 18px;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .contact-item:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 28px rgba(25,30,35,0.10);
-    }
-
-    .contact-item a {
-        overflow-wrap: anywhere;
-    }
-
-    @media (max-width: 768px) {
-        .skills-showcase {
-            grid-template-columns: 1fr;
+        .landing-projects .project-card-media {
+            flex-basis: clamp(200px, 62vw, 245px) !important;
+            height: clamp(200px, 62vw, 245px) !important;
+            min-height: 200px !important;
         }
 
-        .skills-panel.tools-panel {
-            grid-column: auto;
+        .landing-projects .project-card-content {
+            min-height: 78px !important;
+            height: auto !important;
+            padding: 14px 16px 15px !important;
         }
 
-        .tool-grid {
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .about-layout {
-            grid-template-columns: 1fr;
-            justify-items: center;
-        }
-
-        .about-photo {
-            width: 220px;
-            height: 260px;
-        }
-
-        .about-layout .about-content {
-            width: 100%;
-        }
-
-        .contact-stack {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 470px) {
-        .tool-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    /* ---------- Global responsive fixes ---------- */
-    html, body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-
-    section {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    section h2 {
-        text-align: center;
-    }
-
-    /* Keep the landing area aligned with the rest of the page */
-    .landing {
-        width: auto;
-        max-width: none;
-    }
-
-    /* Contact: consistent section width and responsive cards */
-    #contact {
-        width: 100%;
-        max-width: 100%;
-        padding-left: 5.5%;
-        padding-right: 5.5%;
-    }
-
-    #contact .contact-container {
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-
-    #contact .contact-stack {
-        width: 100%;
-        max-width: 900px;
-        margin: 0 auto;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media (max-width: 768px) {
-        .landing {
-            margin-left: 16px;
-            margin-right: 16px;
-            padding-left: 20px;
-            padding-right: 20px;
-        }
-
-        section {
-            padding-left: 16px;
-            padding-right: 16px;
-        }
-
-        #contact {
-            padding-left: 16px;
-            padding-right: 16px;
-        }
-
-        #contact .contact-stack {
-            grid-template-columns: 1fr;
-            max-width: 520px;
+        .landing-projects .project-card-content h3 {
+            font-size: 17px !important;
         }
 
         #contact .contact-item {
-            width: 100%;
-            min-width: 0;
+            min-height: 108px !important;
+            padding: 18px !important;
+            column-gap: 13px !important;
         }
 
-        #contact .contact-item a {
-            max-width: 100%;
+        #contact .contact-item::after {
+            right: 16px !important;
         }
     }
-
     </style>
 
-<style id="requested-hero-and-card-refinements">
-/* Refined hero hierarchy */
-.hero h1{
-  font-size:34px;
-  line-height:1.06!important;
-  letter-spacing:-3.2px!important;
-  margin-bottom:22px!important;
-}
-.hero .subtitle{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  gap:2px!important;
-  margin:0 auto 14px!important;
-  font-size:26px!important;
-  line-height:1.18!important;
-  font-weight:500!important;
-  letter-spacing:-.7px!important;
-  color:#292d33!important;
-}
-.hero-name{display:block!important}
-.hero-role{
-  display:block!important;
-  font-size:17px!important;
-  line-height:1.35!important;
-  font-weight:400!important;
-  letter-spacing:0!important;
-  color:#777e88!important;
-}
-.hero-location{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:7px!important;
-  margin:0 auto!important;
-  padding:7px 13px!important;
-  border:1px solid #e3e6ea!important;
-  border-radius:999px!important;
-  background:rgba(255,255,255,.72)!important;
-  color:#626974!important;
-  font-size:12px!important;
-  font-weight:500!important;
-  letter-spacing:.2px!important;
-}
-.hero-location i{font-size:11px!important;color:#737b86!important}
-.hero .tagline{display:none!important}
-/* Remove fine divider/border treatments from project cards and image panels. */
-.landing-projects .project-card{border:0!important}
-.landing-projects .project-card-media{border:0!important}
-.landing-projects .project-card-content{border:0!important}
-@media(max-width:560px){
-  .hero h1{font-size:34px !important;letter-spacing:0px!important}
-  .hero .subtitle{font-size:23px!important}
-  .hero-role{font-size:16px!important}
-}
-</style>
 
-</head>
-<body>
-
-<!-- Navigation + Hero + Projects: merged landing area -->
-    <!-- Sticky portfolio navigation -->
-    <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html" class="logo">JW</a>
-        <div class="nav-divider" aria-hidden="true"></div>
-        <div class="nav-links">
-            <a href="#projects">Projects</a>
-            <a href="#resume">Resume</a>
-            <a href="#about">About Me</a>
-            <a class="nav-contact" href="#contact">Get In Touch <span aria-hidden="true">↗</span></a>
-        </div>
-        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" type="button">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="nav-mobile" id="navMobile">
-            <a href="#projects">Projects</a>
-            <a href="#resume">Resume</a>
-            <a href="#about">About Me</a>
-            <a class="nav-contact" href="#contact">Get In Touch <span aria-hidden="true">↗</span></a>
-        </div>
-    </nav>
-
-<div class="landing">
-
-
-    <!-- Hero -->
-    <div class="hero">
-        <div class="hero-content">
-            <h1>Crafting Agentic AI<br>&amp; Data-Driven Solutions</h1>
-            <p class="subtitle"><span class="hero-name">Janhavi Waikar</span><span class="hero-role">Product Designer</span></p>
-            <p class="hero-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bengaluru</p>
-        </div>
-    </div>
-
-    <!-- Projects -->
-    <div class="landing-projects" id="projects">
-        <div class="projects-grid">
-            <a class="project-link" href="project-solving-chaos-agentic-chat.html">
-                <article class="project-card">
-                    <div class="project-card-media project-chaos" aria-hidden="true"></div>
-                    <div class="project-card-content">
-                        <h3>Unified AI Workspace for Financial Analysts</h3>
-                    </div>
-                </article>
-            </a>
-
-            <a class="project-link" href="project-dls-creation.html">
-                <article class="project-card">
-                    <div class="project-card-media project-dls" aria-hidden="true"></div>
-                    <div class="project-card-content">
-                        <h3>Design Language System Creation</h3>
-                    </div>
-                </article>
-            </a>
-            
-            <a class="project-link" href="project-quick-solutions.html">
-                <article class="project-card">
-                    <div class="project-card-media project-daily-apps" aria-hidden="true"></div>
-                    <div class="project-card-content">
-                        <h3>Quick Solutions for Daily Apps</h3>
-                    </div>
-                </article>
-            </a>
-
-<!--
-            <a class="project-link" href="project-etl-designer.html">
-                <div class="project-card project-etl">
-                    <div class="project-card-content">
-                        <h3>Extract-Transform-Load Designer</h3>
-                    </div>
-                </div>
-            </a>
--->
-        </div>
-    </div>
-</div>
-
-<!-- How I Do The Magic -->
-<!-- Process Section -->
-<section id="process" style="padding:80px 0; background:#fff; border-bottom:1px solid #e8eaed; position:relative; overflow:hidden;">
-
-    <!-- Soft dotted texture -->
-    <div class="process-dot-field" aria-hidden="true"></div>
-
-    <!-- Section Header -->
-    <div class="process-heading-wrap" style="text-align:center;margin-bottom:64px;position:relative;z-index:1;padding:0 40px;">
-        <p style="font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:#8a92a2;margin-bottom:14px;">My Process</p>
-        <h2 style="font-family:'Outfit',sans-serif;font-size:32px;font-weight:700;color:#1a1a1a;letter-spacing:-0.5px;margin-bottom:14px;line-height:1.2;">How I do the magic</h2>
-        <p style="font-family:'Outfit',sans-serif;font-size:18px;color:#6c7481;font-weight:400;max-width:620px;margin:0 auto;line-height:1.6;">Turning complex requirements into thoughtful, validated, high-quality product experiences.</p>
-    </div>
-
-    <!-- Cards Grid -->
-    <div class="process-grid">
-
-        <!-- Card 1 -->
-        <div class="pcard" style="--rot:-2.2deg;">
-            <div class="pcard-number">01</div>
-            <div class="pcard-white">
-                <div class="pcard-title">Stakeholder meeting</div>
-            </div>
-            <div class="pcard-gray">
-                <p class="pcard-desc">Get the requirements of features and define a clear release scope.</p>
-            </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="pcard" style="--rot:1.8deg;margin-top:32px;">
-             <div class="pcard-number">02</div>
-            <div class="pcard-white">
-                <div class="pcard-title">Thorough research</div>
-            </div>
-            <div class="pcard-gray">
-                <p class="pcard-desc">Interact with internal analysts for domain understanding and stay aligned with market trends.</p>
-            </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="pcard" style="--rot:-1.4deg;">
-             <div class="pcard-number">03</div>
-            <div class="pcard-white">
-                <div class="pcard-title">Quick iteration</div>
-            </div>
-            <div class="pcard-gray">
-                <p class="pcard-desc">Use AI for rapid UI development and get concept clarity fast.</p>
-            </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="pcard" style="--rot:2.1deg;">
-               <div class="pcard-number">04</div>
-            <div class="pcard-white">
-                <div class="pcard-title">UX detailing</div>
-            </div>
-            <div class="pcard-gray">
-                <p class="pcard-desc">Have immersive team discussions to validate the UX approach and decisions before hand-off.</p>
-            </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="pcard" style="--rot:-1.8deg;margin-top:32px;">
-              <div class="pcard-number">05</div>
-            <div class="pcard-white">
-                <div class="pcard-title">UI enhancements</div>
-            </div>
-            <div class="pcard-gray">
-                <p class="pcard-desc">Make UI changes directly on our product via Cursor to save time and increase accuracy & quality.</p>
-            </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="pcard" style="--rot:1.2deg;">
-             <div class="pcard-number">06</div>
-            <div class="pcard-white">
-                <div class="pcard-title">User testing</div>
-            </div>
-            <div class="pcard-gray">
-                <p class="pcard-desc">Once deployed to UAT, get detailed feedback from users and enhance further for a seamless experience.</p>
-            </div>
-        </div>
-
-    </div>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Caveat:wght@700&display=swap');
-
-
-        /* Keep the process heading visually consistent with all portfolio section headings */
-        #process > div[style*="text-align:center"] h2 {
-            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-            font-size: 42px !important;
-            font-weight: 500 !important;
-            line-height: 1.1 !important;
-            letter-spacing: -1.4px !important;
-            color: var(--black) !important;
-            margin-bottom: 14px !important;
-        }
-
-        #process > div[style*="text-align:center"] {
-            max-width: 680px;
-            margin-left: auto !important;
-            margin-right: auto !important;
-        }
-
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px 32px;
-            max-width: 1100px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-            padding: 20px 40px 20px;
-        }
-
-        .pcard {
-            background: #ffffff;
-            border-radius: 14px;
-            box-shadow: 0 6px 28px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
-            position: relative;
-            transform: rotate(var(--rot));
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            overflow: visible;
-            display: flex;
-            flex-direction: column;
-            height: fit-content; 
-            width: fit-content;
-        }
-
-        .pcard:hover {
-            transform: rotate(0deg) translateY(-6px);
-            box-shadow: 0 16px 48px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.07);
-        }
-
-        .pcard-number {
-            font-family: 'Caveat', cursive;
-            font-size: 28px;
-            font-weight: 300;
-            color: #c8cdd8;
-            padding: 24px 24px 0 24px;
-        }
-
-        .pcard-white {
-            padding: 10px 24px 16px 24px;
-        }
-
-        .pcard-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 18px;
-            font-weight: 500;
-            color: #1a1a1a;
-            line-height: 1.3;
-        }
-
-        .pcard-gray {
-            background: #f2f3f5;
-            border-radius: 10px;
-            margin: 0 14px 14px 14px;
-            padding: 14px 16px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            height: auto; 
-            width: fit-content;;
-        }
-
-        .pcard-desc {
-            font-family: 'Outfit', sans-serif;
-            font-size: 13.5px;
-            color: #6c7481;
-            line-height: 1.65;
-        }
-
-        @media (max-width: 960px) {
-            .process-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .pcard { margin-top: 0 !important; }
-        }
-
-        @media (max-width: 560px) {
-            .process-grid {
-                grid-template-columns: 1fr;
-                padding: 20px 24px;
-            }
-        }
-    </style>
-</section>
-
-<!-- Experience & Education Section -->
-<section id="resume">
-    <h2>Experience & Education</h2>
-    <br>
- 
-
-    <div class="resume-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 60px;">
-        <!-- Job 1 -->
-        <div class="resume-card experience-card">
-            <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Full-time</div>
-            <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Acuity Analytics</div>
-            <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Mar 2025 - Present</div>
-            <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">Led UX design for AI conversational platform (10+ MFEs). Designed Agentic AI solution reducing manual effort by 70%. Led Asset Management product for 200+ users with 40%+ efficiency gains.</p>
-        </div>
-
-        <!-- Job 2 -->
-        <div class="resume-card experience-card">
-            <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Internship</div>
-            <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Acuity Analytics</div>
-            <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Sep 2024 - Mar 2025</div>
-            <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">Worked on design system & accessibility features. Conducted 12 user interviews on 2 major AI financial projects. Delivered complete designs with prototypes.</p>
-        </div>
-
-        <!-- Job 3 -->
-        <div class="resume-card experience-card">
-            <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">UI/UX Designer • Internship</div>
-            <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Mondelēz International</div>
-            <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">Jun 2024 - Sep 2024</div>
-            <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">Designed 50+ visual assets for Mobile CoE & Digital Services. Produced 20+ interactive stories for 5,000+ users. Delivered 100% on-time creative solutions.</p>
-        </div>
-
-        <!-- Education 1 -->
-        <div class="resume-card education-card">
-            <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  P.G. Diploma • 88%</div>
-            <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Design & Innovation</div>
-            <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2023-2024</div>
-            <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">Indian School of Design and Innovation | Atlas Skilltech University (Parsons-New York), Mumbai</p>
-        </div>
-
-        <!-- Education 2 -->
-        <div class="resume-card education-card">
-            <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  MBA • 85.6%</div>
-            <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Marketing & HR</div>
-            <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2021-2023</div>
-            <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">International Institute of Professional Studies, Devi Ahilya Vishwa Vidyalaya, Indore</p>
-        </div>
-
-        <!-- Education 3 -->
-        <div class="resume-card education-card">
-            <div style="color: #43464C; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">  BBA • 71.4%</div>
-            <div style="font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px;">Management Science</div>
-            <div style="font-size: 12px; color: var(--gray-4); margin-bottom: 14px;">2018-2021</div>
-            <p style="font-size: 13px; color: var(--gray-5); line-height: 1.65;">International Institute of Professional Studies, Devi Ahilya Vishwa Vidyalaya, Indore</p>
-        </div>
-    </div>
-<div class="resume-btn-wrapper">
-  <a href="Resume - Janhavi Waikar.pdf" download="Resume - Janhavi Waikar.pdf" class="download-btn">
-    <svg class="download-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2v11m0 0l-4-4m4 4l4-4M4 20h16"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"/>
-    </svg>
-    Download Resume
-  </a>
-</div>
-
-<style>
-  .resume-btn-wrapper {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .download-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    height: 40px;
-    padding: 0 24px;
-    border-radius: 6px;
-    box-sizing: border-box;
-
-    background-color: #333333;
-    color: #ffffff;
-
-    font-family: outfit, sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    text-decoration: none;
-
-    box-shadow:
-      0 2px 4px rgba(0, 0, 0, 0.08),
-      0 1px 2px rgba(0, 0, 0, 0.04);
-
-    cursor: pointer;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .download-icon {
-    width: 14px;
-    height: 14px;
-  }
-
-  .download-btn:hover {
-    background-color: #222222;
-    box-shadow:
-      0 4px 8px rgba(0, 0, 0, 0.12),
-      0 1px 3px rgba(0, 0, 0, 0.06);
-  }
-
-  .download-btn:active {
-    background-color: #444444;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  }
-</style>
-    <style>
-        .resume-grid {
-            width: 100%;
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
-            align-items: stretch;
-        }
-
-        .resume-grid > div {
-            min-width: 0;
-            text-align: center;
-        }
-
-        @media (max-width: 1024px) {
-            .resume-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .resume-grid {
-                grid-template-columns: 1fr !important;
-                gap: 16px !important;
-                margin-bottom: 40px !important;
-            }
-        }
-    </style>
-    
-    
-
-    <style>
-        @media (max-width: 1024px) {
-            [style*="grid-template-columns: repeat(3"] {
-                grid-template-columns: repeat(2, 1fr) !important;
-            }
-        }
-        @media (max-width: 640px) {
-            [style*="grid-template-columns: repeat(3"] {
-                grid-template-columns: 1fr !important;
-            }
-        }
-    </style>
-</section>
-
-<!-- Awards & Recognition Section -->
-<section>
-    <h2>Awards & Recognition</h2>
-    <div class="awards-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1200px; width: 100%; margin: 0 auto; justify-items: stretch;">
-   
-        <!-- Digi-Star Award -->
-        <a href="certificate-digi-star.png" target="_blank" style="text-decoration: none; color: inherit; cursor: pointer;">
-            <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.3s ease; height: 100%;" onmouseover="this.style.boxShadow='0 12px 40px rgba(25, 30, 35, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='var(--shadow-soft)'; this.style.transform='translateY(0)'">
-                <img src="certificate-digi-star.png" alt="Digi-Star Award" style="width: 100%; height: 240px; object-fit: cover; display: block;">
-                <div style="padding: 20px;">
-                    <div style="font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px;">Acuity Digi-Star Award</div>
-                    <div style="font-size: 12px; color: var(--gray-4);">Q2 2025 • Acuity Analytics</div>
-                     <p style="font-size: 13px; color: var(--cool-gray-5); margin-top: 12px; line-height: 1.6;">
-                Awarded for high level of tech proficiency and contributions to technological innovations during internship and transition to full-time.
-            </p>
-                </div>
-            </div>
-        </a>
-
-        <!-- Extra Miler Award -->
-        <a href="certificate-extra-miler.png" target="_blank" style="text-decoration: none; color: inherit; cursor: pointer;">
-            <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.3s ease; height: 100%;" onmouseover="this.style.boxShadow='0 12px 40px rgba(25, 30, 35, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='var(--shadow-soft)'; this.style.transform='translateY(0)'">
-                <img src="certificate-extra-miler.png" alt="Extra Miler Award" style="width: 100%; height: 240px; object-fit: cover; display: block;">
-                <div style="padding: 20px;">
-                    <div style="font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px;">Extra Miler Award</div>
-                    <div style="font-size: 12px; color: var(--gray-4);">Q2 2026 • Acuity Analytics</div>
-                     <p style="font-size: 13px; color: var(--cool-gray-5); margin-top: 12px; line-height: 1.6;">
-                Recognized for proactively contributing to frontend implementation using Cursor, bridging the gap between design and engineering through AI-assisted UI development.
-            </p>
-                </div>
-            </div>
-        </a>
-       <!--  cricket -->
-        <a href="cricket-photo.jpeg.jpeg" target="_blank" style="text-decoration: none; color: inherit; cursor: pointer;">
-            <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.3s ease; height: 100%;" onmouseover="this.style.boxShadow='0 12px 40px rgba(25, 30, 35, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='var(--shadow-soft)'; this.style.transform='translateY(0)'">
-                <img src="cricket-photo.jpeg.jpeg" alt="Best Cricket Play (Women)" style="width: 100%; height: 240px; object-fit: cover; display: block;">
-                <div style="padding: 20px;">
-                    <div style="font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px;">Best Cricket Play (Women)</div>
-                    <div style="font-size: 12px; color: var(--gray-4);">2026 • Acuity Analytics</div>
-                     <p style="font-size: 13px; color: var(--cool-gray-5); margin-top: 12px; line-height: 1.6;">
-                For best women cricket player on the field during our Cricket Fever Tournament.
-            </p>
-                </div>
-            </div>
-        </a>
-        <!--  badminton -->
-        <a href="badminton-photo.jpg" target="_blank" style="text-decoration: none; color: inherit; cursor: pointer;">
-            <div style="background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.3s ease; height: 100%;" onmouseover="this.style.boxShadow='0 12px 40px rgba(25, 30, 35, 0.15)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='var(--shadow-soft)'; this.style.transform='translateY(0)'">
-                <img src="badminton-photo.jpg" alt="Badminton Mixed Doubles" style="width: 100%; height: 240px; object-fit: cover; display: block;">
-                <div style="padding: 20px;">
-                    <div style="font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px;">Badminton Mixed Doubles</div>
-                    <div style="font-size: 12px; color: var(--gray-4);">2026 • Acuity Analytics</div>
-                     <p style="font-size: 13px; color: var(--cool-gray-5); margin-top: 12px; line-height: 1.6;">
-                Secured Second place in Mixed Doubles Badminton Tournament.
-            </p>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <style>
-        .awards-grid > a {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .awards-grid > a > div {
-            width: 100%;
-            height: 100%;
-        }
-
-        @media (max-width: 1100px) {
-            .awards-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                max-width: 900px !important;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .awards-grid {
-                grid-template-columns: 1fr !important;
-                max-width: 420px !important;
-                gap: 18px !important;
-            }
-
-            .awards-grid img {
-                height: 220px !important;
-            }
-        }
-    </style>
-</section>
-<!-- About Section -->
-    <!-- About Section -->
-<section id="about">
-    <h2>About Me</h2>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 1100px; margin: 0 auto;">
-        
-        <!-- Photo -->
-        <div style="background: var(--white); overflow: hidden; padding: 0; justify-self: center; width: 100%; max-width: 400px;">
-            <img src="janhavi-photo.png" alt="Janhavi Waikar" style="width: 100%; height: auto; display: block; object-fit: cover;">
-        </div>
-
-        <!-- Content -->
-        <div>
-            <p style="font-size: 15px; color: var(--gray-5); line-height: 1.8; margin-bottom: 16px;">I’m a UX designer driven by curiosity, creativity, and a love for experiences. From travelling across countries, riding through mountains, and soaking up beaches to painting, theatre, music, photography, cooking, and dancing, every passion has taught me to see the world differently.</p>
-            <p style="font-size: 15px; color: var(--gray-5); line-height: 1.8; margin-bottom: 16px;">Travel makes me observant, theatre makes me empathetic, music teaches me rhythm, and art makes me experiment. These experiences help me understand people, notice details, embrace different perspectives, and think beyond the obvious.</p>
-            <p style="font-size: 15px; color: var(--gray-5); line-height: 1.8;">I bring all of that into my design process — <strong>creating experiences that are not just usable, but meaningful, human, and memorable.</strong></p>
-        </div>
-    </div>
-
-    <style>
-        @media (max-width: 960px) {
-            [style*="grid-template-columns: 1fr 1fr"] {
-                grid-template-columns: 1fr !important;
-                gap: 40px !important;
-            }
-        }
-    </style>
-</section>
-
-    
-    <!-- Contact Section -->
-<section id="contact">
-    <div class="contact-container">
-        <div class="contact-intro">
-            <p class="contact-eyebrow">Seems Like a Fit?</p>
-            <h2>Get in Touch</h2>
-        </div>
-        
-        <div class="contact-stack">
-            <div class="contact-item">
-                <div class="contact-icon">
-                    <i class="fas fa-envelope"></i>
-                </div>
-                <h3>Email</h3>
-                <a href="mailto:janhaviwaikar66@gmail.com">janhaviwaikar66@gmail.com</a>
-            </div>
-            
-            <div class="contact-item">
-                <div class="contact-icon">
-                    <i class="fas fa-phone"></i>
-                </div>
-                <h3>Phone</h3>
-                <a href="tel:+917869479552">+91 7869479552</a>
-            </div>
-            
-            <div class="contact-item">
-                <div class="contact-icon">
-                    <i class="fab fa-linkedin"></i>
-                </div>
-                <h3>LinkedIn</h3>
-                <a href="https://linkedin.com/in/janhaviWaikar" target="_blank">linkedin.com/in/janhaviWaikar</a>
-            </div>
-            
-            <div class="contact-item">
-                <div class="contact-icon">
-                    <i class="fab fa-behance"></i>
-                </div>
-                <h3>Behance</h3>
-                <a href="https://behance.net/janhaviWaikar" target="_blank">behance.net/janhaviWaikar</a>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Footer -->
-<footer>
-    <p>&copy; 2026 Janhavi Waikar. All rights reserved.</p>
-</footer>
-
-<script>
-(function(){
-  const button = document.getElementById('hamburger');
-  const menu = document.getElementById('navMobile');
-  if(!button || !menu) return;
-
-  button.addEventListener('click',()=>{
-    const open = menu.classList.toggle('active');
-    button.classList.toggle('is-active', open);
-    button.setAttribute('aria-expanded', String(open));
-  });
-
-  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-    menu.classList.remove('active');
-    button.classList.remove('is-active');
-    button.setAttribute('aria-expanded','false');
-  }));
-
-  document.addEventListener('click',event=>{
-    if(!event.target.closest('.site-nav')){
-      menu.classList.remove('active');
-      button.classList.remove('is-active');
-      button.setAttribute('aria-expanded','false');
+    <style id="portfolio-refresh-overrides">
+    /* --- Minimal, dimensional landing refresh --- */
+    :root{
+    --ink:#17191d;
+    --black:#151619;
+    --gray-5:#686d75;
+    --shadow-soft:0 16px 42px rgba(22,27,34,.075);
     }
-  });
-})();
-</script>
-
-
-<style id="final-portfolio-fixes">
-/* =========================================================
-   FINAL PORTFOLIO POLISH
-   Authoritative overrides for typography, project cards,
-   section headings and contact UI.
-   ========================================================= */
-
-/* ---------- Type system ---------- */
-html, body,
-body button,
-body input,
-body textarea,
-body select,
-body option {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-}
-
-body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not(.fad) {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-/* ---------- Consistent section headings ---------- */
-section > h2,
-#process .process-heading-wrap h2 {
-    width: min(680px, 100%);
-    max-width: 680px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    margin-top: 0 !important;
-    margin-bottom: 42px !important;
-    text-align: center !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    font-size: 42px !important;
-    line-height: 1.1 !important;
-    font-weight: 500 !important;
-    letter-spacing: -1.4px !important;
-    color: var(--black) !important;
-}
-
-#process .process-heading-wrap {
-    width: min(680px, calc(100% - 48px));
-    max-width: 680px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    margin-bottom: 52px !important;
-}
-
-#process .process-heading-wrap p:first-child {
-    margin: 0 0 12px !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-    font-weight: 600 !important;
-    letter-spacing: 2.5px !important;
-    text-transform: uppercase !important;
-    color: #8a92a2 !important;
-}
-
-#process .process-heading-wrap h2 {
-    margin-bottom: 14px !important;
-}
-
-#process .process-heading-wrap p:last-child {
-    max-width: 620px !important;
-    margin: 0 auto !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    font-size: 18px !important;
-    line-height: 1.6 !important;
-    font-weight: 400 !important;
-    color: #6c7481 !important;
-}
-
-/* ---------- Project cards: media and text are one card ---------- */
-.landing-projects .projects-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, 345px) !important;
-    gap: 20px !important;
-    width: 100% !important;
-    max-width: 1075px !important;
-    margin: 0 auto !important;
-    justify-content: center !important;
-    align-items: start !important;
-}
-
-.landing-projects .project-link {
-    display: block !important;
-    width: 345px !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    text-decoration: none !important;
-    color: inherit !important;
-}
-
-.landing-projects .project-card {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 345px !important;
-    max-width: 100% !important;
-    height: 330px !important;
-    min-height: 330px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    border: 1px solid var(--gray-2) !important;
-    border-radius: var(--radius-md) !important;
-    background: #fff !important;
-    box-shadow: 0 6px 22px rgba(25, 30, 35, 0.06) !important;
-    transform: translateZ(0) !important;
-    transition: transform .25s ease, box-shadow .25s ease !important;
-}
-
-.landing-projects .project-link:hover .project-card {
-    transform: translateY(-5px) !important;
-    box-shadow: 0 14px 34px rgba(25, 30, 35, 0.12) !important;
-}
-
-.landing-projects .project-card::before {
-    display: none !important;
-}
-
-.landing-projects .project-card-media {
-    display: block !important;
-    flex: 0 0 245px !important;
-    width: 100% !important;
-    height: 245px !important;
-    min-height: 245px !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    border-bottom: 1px solid var(--gray-2) !important;
-}
-
-.landing-projects .project-chaos {
-    background-image: url("chat.png") !important;
-}
-
-.landing-projects .project-daily-apps {
-    background-image: url("apps.png") !important;
-}
-
-.landing-projects .project-dls {
-    background-image: url("DLS.png") !important;
-}
-
-.landing-projects .project-card-content {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    min-height: 83px !important;
-    height: 83px !important;
-    margin: 0 !important;
-    padding: 14px 18px !important;
-    background: #fff !important;
-    border-top: 0 !important;
-}
-
-.landing-projects .project-card-content h3 {
-    width: 100% !important;
-    margin: 0 !important;
-    text-align: center !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    font-size: 18px !important;
-    line-height: 1.3 !important;
-    font-weight: 400 !important;
-    letter-spacing: -0.35px !important;
-    color: var(--black) !important;
-    text-transform: none !important;
-}
-
-/* ---------- Contact section ---------- */
-#contact {
-    width: 100% !important;
-    max-width: none !important;
-    padding: 96px 5.5% 104px !important;
+    .site-nav{
+    min-height:62px; padding:0 10px 0 26px; gap:18px;
+    background:rgba(255,255,255,.88); border:1px solid rgba(225,227,231,.78);
+    box-shadow:0 8px 30px rgba(20,24,30,.065); backdrop-filter:blur(18px);
+    }
+    .logo{font-size:25px; padding-right:10px; letter-spacing:-1.2px}
+    .nav-divider{height:27px; opacity:.65}
+    .nav-links{gap:5px}
+    .nav-links a{font-size:14px; padding:10px 13px; color:#4d5158}
+    .nav-links a:hover{color:#111}
+    .nav-links a.nav-contact,.nav-mobile a.nav-contact{
+    display:inline-flex; align-items:center; justify-content:center; gap:13px;
+    margin-left:8px; padding:11px 18px; border-radius:999px;
+    color:#fff; background:#292b2f; font-size:13px; font-weight:500;
+    box-shadow:0 5px 14px rgba(0,0,0,.14); transition:all .25s ease;
+    }
+    .nav-links a.nav-contact:hover,.nav-mobile a.nav-contact:hover{
+    color:#fff; background:#111; transform:translateY(-2px);
+    }
+    .nav-mobile a.nav-contact{margin:8px 0 0; width:max-content}
+    .landing{
+    margin:38px 4.5% 0; padding:110px 38px 48px; min-height:0;
+    border-radius:34px; overflow:hidden;
     background:
-        radial-gradient(circle at 50% 0%, #f5f6f8 0%, #ffffff 48%) !important;
-}
-
-#contact .contact-container {
-    width: 100% !important;
-    max-width: 980px !important;
-    margin: 0 auto !important;
-}
-
-#contact .contact-intro {
-    width: min(680px, 100%) !important;
-    max-width: 680px !important;
-    margin: 0 auto 42px !important;
-    text-align: center !important;
-}
-
-#contact .contact-eyebrow {
-    margin: 0 0 12px !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    font-size: 13px !important;
-    line-height: 1.2 !important;
-    font-weight: 500 !important;
-    letter-spacing: 1.5px !important;
-    text-transform: uppercase !important;
-    color: var(--gray-4) !important;
-}
-
-#contact .contact-intro h2 {
-    width: 100% !important;
-    max-width: 680px !important;
-    margin: 0 auto !important;
-    text-align: center !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    font-size: 42px !important;
-    line-height: 1.1 !important;
-    font-weight: 500 !important;
-    letter-spacing: -1.4px !important;
-    color: var(--black) !important;
-}
-
-#contact .contact-stack {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    width: 100% !important;
-    max-width: 920px !important;
-    margin: 0 auto !important;
-    gap: 16px !important;
-}
-
-#contact .contact-item {
-    position: relative !important;
-    display: grid !important;
-    grid-template-columns: 48px minmax(0, 1fr) !important;
-    grid-template-rows: auto auto !important;
-    column-gap: 15px !important;
-    align-items: center !important;
-    min-width: 0 !important;
-    min-height: 116px !important;
-    width: 100% !important;
-    padding: 20px 22px !important;
-    text-align: left !important;
-    background: linear-gradient(145deg, #fbfbfc, #f3f4f6) !important;
-    border: 1px solid var(--gray-2) !important;
-    border-radius: var(--radius-lg) !important;
-    box-shadow: 0 8px 24px rgba(25, 30, 35, 0.06) !important;
-    overflow: hidden !important;
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease !important;
-}
-
-#contact .contact-item::after {
-    content: "→" !important;
-    position: absolute !important;
-    top: 50% !important;
-    right: 20px !important;
-    transform: translateY(-50%) translateX(4px) !important;
-    width: 28px !important;
-    height: 28px !important;
-    display: grid !important;
-    place-items: center !important;
-    border: 1px solid var(--gray-3) !important;
-    border-radius: 50% !important;
-    background: rgba(255,255,255,.75) !important;
-    color: var(--gray-5) !important;
-    font-family: Arial, sans-serif !important;
-    font-size: 14px !important;
-    opacity: .65 !important;
-    transition: transform .25s ease, opacity .25s ease, background .25s ease !important;
-    pointer-events: none !important;
-}
-
-#contact .contact-item:hover {
-    transform: translateY(-4px) !important;
-    border-color: #dfe2e6 !important;
-    box-shadow: 0 14px 34px rgba(25, 30, 35, 0.10) !important;
-}
-
-#contact .contact-item:hover::after {
-    transform: translateY(-50%) translateX(0) !important;
-    opacity: 1 !important;
-    background: #fff !important;
-}
-
-#contact .contact-icon {
-    grid-row: 1 / span 2 !important;
-    width: 48px !important;
-    height: 48px !important;
-    margin: 0 !important;
-    display: grid !important;
-    place-items: center !important;
-    border-radius: 14px !important;
-    background: rgba(255,255,255,.92) !important;
-    border: 1px solid var(--gray-2) !important;
-    box-shadow: 0 4px 12px rgba(25,30,35,.05) !important;
-    color: var(--black) !important;
-    font-size: 17px !important;
-    transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease !important;
-}
-
-#contact .contact-item:hover .contact-icon {
-    background: var(--black) !important;
-    color: var(--white) !important;
-    border-color: var(--black) !important;
-    transform: translateY(-1px) !important;
-}
-
-#contact .contact-item h3 {
-    margin: 0 !important;
-    padding-right: 36px !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    font-size: 13px !important;
-    line-height: 1.2 !important;
-    font-weight: 500 !important;
-    letter-spacing: 1px !important;
-    text-transform: uppercase !important;
-    color: var(--gray-4) !important;
-}
-
-#contact .contact-item a {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    padding-right: 36px !important;
-    color: var(--black) !important;
-    text-decoration: none !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    font-size: 15px !important;
-    line-height: 1.4 !important;
-    font-weight: 400 !important;
-    overflow-wrap: anywhere !important;
-    transition: color .25s ease !important;
-}
-
-#contact .contact-item a:hover {
-    color: var(--gray-5) !important;
-    opacity: 1 !important;
-}
-
-/* ---------- Mobile: never allow cards to overflow the landing ---------- */
-@media (max-width: 900px) {
-    .landing-projects .projects-grid {
-        grid-template-columns: repeat(2, 345px) !important;
-        max-width: 710px !important;
+        radial-gradient(ellipse at 50% 20%,rgba(225,230,239,.62),transparent 42%),
+        linear-gradient(145deg,#fafafa 0%,#f4f5f6 52%,#fff 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
     }
-}
+    .landing::before{
+    background-image:radial-gradient(#cbd0d8 1px,transparent 1px);
+    background-size:27px 27px; opacity:.22;
+    mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 68%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 68%);
+    }
+    .hero-content{max-width:980px}
+    .hero .quote{
+    margin:0 auto 22px; max-width:none; font-size:13px; font-style:normal;
+    font-weight:500; letter-spacing:2px; text-transform:uppercase;
+    color:#858a93;
+    }
+    .hero h1{
+    max-width:900px; margin:0 auto 18px; font-size:clamp(28px,6.2vw,40px);
+    line-height:1.02; letter-spacing:-4.1px; font-weight:500;
+    color:#17191d; text-wrap:balance;
+    }
+    .hero .subtitle{
+    margin:0 auto 8px; font-size:19px; font-weight:500;
+    letter-spacing:-.3px; color:#383c43;
+    }
+    .hero-role{font-weight:300;color:#858a92}
+    .hero-location{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    margin:0 auto 23px; color:#777d86; font-size:13px; font-weight:400;
+    }
+    .hero-location i{font-size:12px;color:#555b64}
+    .hero .tagline{
+    max-width:660px; font-size:17px; line-height:1.65;
+    color:#646a73; font-weight:300; letter-spacing:0;
+    }
+    .landing-projects{margin:76px auto 0; max-width:1120px}
+    .landing-projects .projects-grid{gap:24px;max-width:100%;align-items:stretch}
+    .landing-projects .project-link{border-radius:20px; padding:12px; transition:background .28s ease,box-shadow .28s ease,transform .28s ease}
+    .landing-projects .project-card{
+    width:100%; min-height:0; overflow:visible; border-radius:12px;
+    background:transparent; box-shadow:none; transform:none;
+    }
+    .landing-projects .project-card::before{display:none}
+    .landing-projects .project-card-media{
+    flex:0 0 220px!important; width:100%!important; height:220px!important;
+    min-height:220px!important; border-radius:12px; background-size:cover!important;
+    background-position:center!important; overflow:hidden;
+    }
+    .landing-projects .project-card-content{
+    display:block; min-height:0; margin:0; padding:17px 4px 5px;
+    background:transparent; text-align:left;
+    }
+    .landing-projects .project-card-content h3{
+    text-align:left; font-size:17px; line-height:1.4; font-weight:500;
+    letter-spacing:-.35px; color:#24272c;
+    }
+    .landing-projects .project-link:hover{
+    background:#fff; box-shadow:0 16px 40px rgba(22,27,34,.09);
+    transform:translateY(-5px);
+    }
+    .landing-projects .project-card:hover{background:transparent;box-shadow:none;transform:none}
+    section{padding-top:94px;padding-bottom:94px}
+    section h2{font-size:42px;font-weight:500;letter-spacing:-1.5px}
+    #process{
+    background:#fff!important; border-bottom:0!important;
+    isolation:isolate;
+    }
+    .process-dot-field{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:radial-gradient(#cdd3db 2px,transparent 1px);
+    background-size:18px 18px; opacity:.32;
+    mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%);
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%);
+    }
+    .process-grid{gap:28px 26px}
+    .pcard{
+    width:100%; min-height:190px; border:1px solid rgba(226,229,233,.8);
+    border-radius:18px; box-shadow:0 8px 24px rgba(20,25,32,.045);
+    transform:none; background:rgba(255,255,255,.9);
+    }
+    .pcard:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(20,25,32,.10)}
+    .pcard-number{font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;color:#a4a9b1;padding:22px 22px 0}
+    .pcard-white{padding:12px 22px 10px}
+    .pcard-title{font-size:17px}
+    .pcard-gray{background:transparent;margin:0;padding:0 22px 22px;width:auto}
+    .pcard-desc{font-size:14px}
+    .resume-grid{gap:18px!important}
+    .resume-grid>.resume-card{
+    position:relative; isolation:isolate; overflow:hidden;
+    min-height:230px; padding:30px!important; text-align:left!important;
+    border:0!important; border-radius:18px!important;
+    background:transparent!important; box-shadow:none!important;
+    transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
+    }
+    .resume-grid>.resume-card::before{
+    content:""; position:absolute; z-index:-1; right:14px; top:12px;
+    width:112px;height:112px;opacity:.075;transform:rotate(-18deg);
+    background-repeat:no-repeat;background-position:center;background-size:contain;
+    }
+    .resume-grid>.experience-card::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2317191d'%3E%3Cpath d='M4 4h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5v1h3v2H6v-2h3v-1H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v11h16V6z'/%3E%3C/svg%3E");
+    }
+    .resume-grid>.education-card::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2317191d'%3E%3Cpath d='m12 3 11 6-11 6L1 9zm-7 9.1 7 3.82 7-3.82V17c-4.6 3.2-9.4 3.2-14 0zM22 10v6h-2v-7z'/%3E%3C/svg%3E");
+    }
+    .resume-grid>.resume-card:hover{
+    background:#fff!important; box-shadow:0 15px 38px rgba(22,27,34,.09)!important;
+    transform:translateY(-4px);
+    }
+    .resume-grid>.resume-card>div,.resume-grid>.resume-card>p{position:relative;z-index:1}
+    .resume-grid>.resume-card>div:first-child{color:#777d86!important;font-size:11px!important;letter-spacing:1px!important}
+    .resume-grid>.resume-card>div:nth-child(2){font-size:19px!important;font-weight:600!important}
+    .resume-grid>.resume-card p{font-size:13px!important}
+    .awards-grid{gap:20px!important}
+    .awards-grid>a>div{
+    border:0!important; border-radius:17px!important; background:transparent!important;
+    box-shadow:none!important; overflow:hidden; transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
+    }
+    .awards-grid>a:hover>div{
+    background:#fff!important; box-shadow:0 15px 38px rgba(22,27,34,.09)!important;
+    transform:translateY(-5px)!important;
+    }
+    .awards-grid>a img{border-radius:12px;object-fit:cover}
+    .awards-grid>a>div>div{padding:18px 8px!important;text-align:left}
+    .awards-grid>a>div>div>div:first-child{font-size:16px!important;font-weight:500!important}
+    #contact{background:#fff!important}
+    #contact .contact-stack{gap:12px}
+    #contact .contact-item{
+    min-height:138px; padding:25px 18px; border:0!important;
+    border-radius:17px!important; background:transparent!important;
+    box-shadow:none!important; transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
+    }
+    #contact .contact-item::after{display:none}
+    #contact .contact-item:hover{
+    background:#fff!important; box-shadow:0 14px 36px rgba(22,27,34,.085)!important;
+    transform:translateY(-4px);
+    }
+    #contact .contact-icon{
+    width:43px;height:43px;border:0!important;border-radius:13px;
+    background:#f1f2f4!important;box-shadow:none!important;color:#282b30;
+    }
+    #contact .contact-item:hover .contact-icon{background:#292b2f!important;color:#fff}
+    footer{max-width:100%;width:100%;color:#858a92}
+    @media(max-width:900px){
+    .landing-projects .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:768px){
+    .site-nav{padding:11px 17px;min-height:56px;gap:12px}
+    .logo{font-size:24px}
+    .landing{margin:22px 12px 0;padding:76px 18px 28px;border-radius:25px}
+    .hero .quote{font-size:10px;letter-spacing:1.5px;margin-bottom:19px}
+    .hero h1{font-size:clamp(28px,8.5vw,40px);letter-spacing:-2.2px}
+    .hero h2{font-size:clamp(20px,8.5vw,28px);letter-spacing:-2.2px}
+    .hero .subtitle{font-size:17px}
+    .hero .tagline{font-size:15px}
+    .landing-projects{margin-top:48px}
+    .landing-projects .projects-grid{grid-template-columns:1fr;max-width:440px;gap:13px}
+    .landing-projects .project-card-media{height:clamp(190px,58vw,245px)!important;min-height:190px!important;flex-basis:clamp(190px,58vw,245px)!important}
+    .landing-projects .project-link{padding:10px}
+    section{padding-top:72px;padding-bottom:72px}
+    section h2{font-size:35px}
+    .process-grid{grid-template-columns:1fr;padding:12px 22px}
+    .resume-grid{grid-template-columns:1fr!important}
+    .resume-grid>.resume-card{min-height:0}
+    #contact .contact-stack{grid-template-columns:1fr;max-width:520px}
+    }
+    @media(max-width:480px){
+    .hero h1{font-size:28px}
+    .hero .tagline{font-size:14px}
+    .landing{padding-left:14px;padding-right:14px}
+    }
+    @media(hover:none){
+    .landing-projects .project-link,.resume-grid>.resume-card,.awards-grid>a>div,#contact .contact-item{background:transparent}
+    }
+    </style>
 
-@media (max-width: 780px) {
-    .landing-projects .projects-grid {
-        grid-template-columns: minmax(0, 345px) !important;
-        max-width: 100% !important;
+
+    <style id="precision-fixes">
+    /* Project surface belongs to the card itself: invisible until hover. */
+    .landing-projects .project-link{
+    padding:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+    border-radius:20px;
+    }
+    .landing-projects .project-card{
+    width:100%!important;
+    padding:12px!important;
+    border-radius:20px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+    overflow:hidden!important;
+    transition:background .25s ease,box-shadow .25s ease,transform .25s ease!important;
+    }
+    .landing-projects .project-link:hover .project-card,
+    .landing-projects .project-card:hover{
+    background:#fff!important;
+    box-shadow:0 14px 34px rgba(25,30,35,.12)!important;
+    transform:translateY(-4px)!important;
+    }
+    .landing-projects .project-card-content{
+    padding:16px 7px 7px!important;
+    background:transparent!important;
+    }
+    .landing-projects .project-card-content h3{text-align:left!important}
+
+    /* Restore the original playful process-card treatment; retain dotted section backdrop. */
+    .process-grid{gap:40px 32px!important}
+    .pcard{
+    background:#fff!important;
+    border:0!important;
+    border-radius:14px!important;
+    box-shadow:0 6px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06)!important;
+    transform:rotate(var(--rot))!important;
+    transition:transform .3s ease,box-shadow .3s ease!important;
+    width:fit-content!important;
+    min-height:0!important;
+    }
+    .pcard:hover{
+    transform:rotate(0deg) translateY(-6px)!important;
+    box-shadow:0 16px 48px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.07)!important;
+    }
+    .pcard-number{
+    font-family:'Caveat',cursive!important;
+    font-size:28px!important;
+    font-weight:300!important;
+    color:#c8cdd8!important;
+    padding:24px 24px 0!important;
+    }
+    .pcard-white{padding:10px 24px 16px!important}
+    .pcard-title{font-size:18px!important;font-weight:500!important}
+    .pcard-gray{
+    background:#f2f3f5!important;
+    border-radius:10px!important;
+    margin:0 14px 14px!important;
+    padding:14px 16px!important;
+    width:auto!important;
+    }
+    .pcard-desc{font-size:13.5px!important}
+
+    /* Smaller, quieter decorative resume icons. */
+    .resume-grid>.resume-card::before{
+    width:76px!important;
+    height:76px!important;
+    right:18px!important;
+    top:17px!important;
+    opacity:.07!important;
     }
 
-    .landing-projects .project-link,
-    .landing-projects .project-card {
-        width: 100% !important;
-        max-width: 345px !important;
-        justify-self: center !important;
+    /* Give award descriptions and titles comfortable breathing room. */
+    .awards-grid>a>div>div{
+    padding:20px 20px 23px!important;
+    text-align:left!important;
     }
-}
-
-@media (max-width: 768px) {
-    section > h2,
-    #process .process-heading-wrap h2,
-    #contact .contact-intro h2 {
-        font-size: 34px !important;
-        letter-spacing: -1px !important;
+    .awards-grid>a>div>div>div:first-child{margin-bottom:8px!important}
+    .awards-grid>a>div>div>p{margin-top:10px!important;line-height:1.65!important}
+    @media(max-width:560px){
+    .landing-projects .project-link{padding:0!important}
+    .landing-projects .project-card{padding:10px!important}
+    .awards-grid>a>div>div{padding:17px 16px 20px!important}
     }
+    </style>
 
-    #process .process-heading-wrap {
-        width: min(680px, calc(100% - 32px));
-        margin-bottom: 44px !important;
-    }
-
-    #process .process-heading-wrap p:last-child {
-        font-size: 16px !important;
-    }
-
-    #contact {
-        padding: 76px 16px 84px !important;
-    }
-
-    #contact .contact-stack {
-        grid-template-columns: 1fr !important;
-        max-width: 560px !important;
-    }
-}
-
-@media (max-width: 560px) {
-    .landing-projects .projects-grid {
-        width: 100% !important;
-        max-width: 100% !important;
-        gap: 18px !important;
-    }
-
-    .landing-projects .project-link,
-    .landing-projects .project-card {
-        max-width: 100% !important;
-    }
-
-    .landing-projects .project-card {
-        height: auto !important;
-        min-height: 0 !important;
-    }
-
-    .landing-projects .project-card-media {
-        flex-basis: clamp(200px, 62vw, 245px) !important;
-        height: clamp(200px, 62vw, 245px) !important;
-        min-height: 200px !important;
-    }
-
-    .landing-projects .project-card-content {
-        min-height: 78px !important;
-        height: auto !important;
-        padding: 14px 16px 15px !important;
-    }
-
-    .landing-projects .project-card-content h3 {
-        font-size: 17px !important;
-    }
-
-    #contact .contact-item {
-        min-height: 108px !important;
-        padding: 18px !important;
-        column-gap: 13px !important;
-    }
-
-    #contact .contact-item::after {
-        right: 16px !important;
-    }
-}
-</style>
-
-
-<style id="portfolio-refresh-overrides">
-/* --- Minimal, dimensional landing refresh --- */
-:root{
-  --ink:#17191d;
-  --black:#151619;
-  --gray-5:#686d75;
-  --shadow-soft:0 16px 42px rgba(22,27,34,.075);
-}
-.site-nav{
-  min-height:62px; padding:0 10px 0 26px; gap:18px;
-  background:rgba(255,255,255,.88); border:1px solid rgba(225,227,231,.78);
-  box-shadow:0 8px 30px rgba(20,24,30,.065); backdrop-filter:blur(18px);
-}
-.logo{font-size:25px; padding-right:10px; letter-spacing:-1.2px}
-.nav-divider{height:27px; opacity:.65}
-.nav-links{gap:5px}
-.nav-links a{font-size:14px; padding:10px 13px; color:#4d5158}
-.nav-links a:hover{color:#111}
-.nav-links a.nav-contact,.nav-mobile a.nav-contact{
-  display:inline-flex; align-items:center; justify-content:center; gap:13px;
-  margin-left:8px; padding:11px 18px; border-radius:999px;
-  color:#fff; background:#292b2f; font-size:13px; font-weight:500;
-  box-shadow:0 5px 14px rgba(0,0,0,.14); transition:all .25s ease;
-}
-.nav-links a.nav-contact:hover,.nav-mobile a.nav-contact:hover{
-  color:#fff; background:#111; transform:translateY(-2px);
-}
-.nav-mobile a.nav-contact{margin:8px 0 0; width:max-content}
-.landing{
-  margin:38px 4.5% 0; padding:110px 38px 48px; min-height:0;
-  border-radius:34px; overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 20%,rgba(225,230,239,.62),transparent 42%),
-    linear-gradient(145deg,#fafafa 0%,#f4f5f6 52%,#fff 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
-}
-.landing::before{
-  background-image:radial-gradient(#cbd0d8 1px,transparent 1px);
-  background-size:27px 27px; opacity:.22;
-  mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 68%);
-  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 68%);
-}
-.hero-content{max-width:980px}
-.hero .quote{
-  margin:0 auto 22px; max-width:none; font-size:13px; font-style:normal;
-  font-weight:500; letter-spacing:2px; text-transform:uppercase;
-  color:#858a93;
-}
-.hero h1{
-  max-width:900px; margin:0 auto 18px; font-size:34px;
-  line-height:1.02; letter-spacing:-4.1px; font-weight:500;
-  color:#17191d; text-wrap:balance;
-}
-.hero .subtitle{
-  margin:0 auto 8px; font-size:19px; font-weight:500;
-  letter-spacing:-.3px; color:#383c43;
-}
-.hero-role{font-weight:300;color:#858a92}
-.hero-location{
-  display:flex; align-items:center; justify-content:center; gap:7px;
-  margin:0 auto 23px; color:#777d86; font-size:13px; font-weight:400;
-}
-.hero-location i{font-size:12px;color:#555b64}
-.hero .tagline{
-  max-width:660px; font-size:17px; line-height:1.65;
-  color:#646a73; font-weight:300; letter-spacing:0;
-}
-.landing-projects{margin:76px auto 0; max-width:1120px}
-.landing-projects .projects-grid{gap:24px;max-width:100%;align-items:stretch}
-.landing-projects .project-link{border-radius:20px; padding:12px; transition:background .28s ease,box-shadow .28s ease,transform .28s ease}
-.landing-projects .project-card{
-  width:100%; min-height:0; overflow:visible; border-radius:12px;
-  background:transparent; box-shadow:none; transform:none;
-}
-.landing-projects .project-card::before{display:none}
-.landing-projects .project-card-media{
-  flex:0 0 220px!important; width:100%!important; height:220px!important;
-  min-height:220px!important; border-radius:12px; background-size:cover!important;
-  background-position:center!important; overflow:hidden;
-}
-.landing-projects .project-card-content{
-  display:block; min-height:0; margin:0; padding:17px 4px 5px;
-  background:transparent; text-align:left;
-}
-.landing-projects .project-card-content h3{
-  text-align:left; font-size:17px; line-height:1.4; font-weight:500;
-  letter-spacing:-.35px; color:#24272c;
-}
-.landing-projects .project-link:hover{
-  background:#fff; box-shadow:0 16px 40px rgba(22,27,34,.09);
-  transform:translateY(-5px);
-}
-.landing-projects .project-card:hover{background:transparent;box-shadow:none;transform:none}
-section{padding-top:94px;padding-bottom:94px}
-section h2{font-size:42px;font-weight:500;letter-spacing:-1.5px}
-#process{
-  background:#fff!important; border-bottom:0!important;
-  isolation:isolate;
-}
-.process-dot-field{
-  position:absolute; inset:0; z-index:0; pointer-events:none;
-  background-image:radial-gradient(#cfd3d9 1px,transparent 1px);
-  background-size:18px 18px; opacity:.32;
-  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%);
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%);
-}
-.process-grid{gap:28px 26px}
-.pcard{
-  width:100%; min-height:190px; border:1px solid rgba(226,229,233,.8);
-  border-radius:18px; box-shadow:0 8px 24px rgba(20,25,32,.045);
-  transform:none; background:rgba(255,255,255,.9);
-}
-.pcard:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(20,25,32,.10)}
-.pcard-number{font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;color:#a4a9b1;padding:22px 22px 0}
-.pcard-white{padding:12px 22px 10px}
-.pcard-title{font-size:17px}
-.pcard-gray{background:transparent;margin:0;padding:0 22px 22px;width:auto}
-.pcard-desc{font-size:14px}
-.resume-grid{gap:18px!important}
-.resume-grid>.resume-card{
-  position:relative; isolation:isolate; overflow:hidden;
-  min-height:230px; padding:30px!important; text-align:left!important;
-  border:0!important; border-radius:18px!important;
-  background:transparent!important; box-shadow:none!important;
-  transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
-}
-.resume-grid>.resume-card::before{
-  content:""; position:absolute; z-index:-1; right:14px; top:12px;
-  width:112px;height:112px;opacity:.075;transform:rotate(-18deg);
-  background-repeat:no-repeat;background-position:center;background-size:contain;
-}
-.resume-grid>.experience-card::before{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2317191d'%3E%3Cpath d='M4 4h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5v1h3v2H6v-2h3v-1H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v11h16V6z'/%3E%3C/svg%3E");
-}
-.resume-grid>.education-card::before{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2317191d'%3E%3Cpath d='m12 3 11 6-11 6L1 9zm-7 9.1 7 3.82 7-3.82V17c-4.6 3.2-9.4 3.2-14 0zM22 10v6h-2v-7z'/%3E%3C/svg%3E");
-}
-.resume-grid>.resume-card:hover{
-  background:#fff!important; box-shadow:0 15px 38px rgba(22,27,34,.09)!important;
-  transform:translateY(-4px);
-}
-.resume-grid>.resume-card>div,.resume-grid>.resume-card>p{position:relative;z-index:1}
-.resume-grid>.resume-card>div:first-child{color:#777d86!important;font-size:11px!important;letter-spacing:1px!important}
-.resume-grid>.resume-card>div:nth-child(2){font-size:19px!important;font-weight:600!important}
-.resume-grid>.resume-card p{font-size:13px!important}
-.awards-grid{gap:20px!important}
-.awards-grid>a>div{
-  border:0!important; border-radius:17px!important; background:transparent!important;
-  box-shadow:none!important; overflow:hidden; transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
-}
-.awards-grid>a:hover>div{
-  background:#fff!important; box-shadow:0 15px 38px rgba(22,27,34,.09)!important;
-  transform:translateY(-5px)!important;
-}
-.awards-grid>a img{border-radius:12px;object-fit:cover}
-.awards-grid>a>div>div{padding:18px 8px!important;text-align:left}
-.awards-grid>a>div>div>div:first-child{font-size:16px!important;font-weight:500!important}
-#contact{background:#fff!important}
-#contact .contact-stack{gap:12px}
-#contact .contact-item{
-  min-height:138px; padding:25px 18px; border:0!important;
-  border-radius:17px!important; background:transparent!important;
-  box-shadow:none!important; transition:background .28s ease,box-shadow .28s ease,transform .28s ease!important;
-}
-#contact .contact-item::after{display:none}
-#contact .contact-item:hover{
-  background:#fff!important; box-shadow:0 14px 36px rgba(22,27,34,.085)!important;
-  transform:translateY(-4px);
-}
-#contact .contact-icon{
-  width:43px;height:43px;border:0!important;border-radius:13px;
-  background:#f1f2f4!important;box-shadow:none!important;color:#282b30;
-}
-#contact .contact-item:hover .contact-icon{background:#292b2f!important;color:#fff}
-footer{max-width:100%;width:100%;color:#858a92}
-@media(max-width:900px){
- .landing-projects .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:768px){
- .site-nav{padding:11px 17px;min-height:56px;gap:12px}
- .logo{font-size:24px}
- .landing{margin:22px 12px 0;padding:76px 18px 28px;border-radius:25px}
- .hero .quote{font-size:10px;letter-spacing:1.5px;margin-bottom:19px}
- .hero h1{font-size:34px;letter-spacing:0px}
- .hero .subtitle{font-size:17px}
- .hero .tagline{font-size:15px}
- .landing-projects{margin-top:48px}
- .landing-projects .projects-grid{grid-template-columns:1fr;max-width:440px;gap:13px}
- .landing-projects .project-card-media{height:clamp(190px,58vw,245px)!important;min-height:190px!important;flex-basis:clamp(190px,58vw,245px)!important}
- .landing-projects .project-link{padding:10px}
- section{padding-top:72px;padding-bottom:72px}
- section h2{font-size:35px}
- .process-grid{grid-template-columns:1fr;padding:12px 22px}
- .resume-grid{grid-template-columns:1fr!important}
- .resume-grid>.resume-card{min-height:0}
- #contact .contact-stack{grid-template-columns:1fr;max-width:520px}
-}
-@media(max-width:480px){
- .hero h1{font-size:34px}
- .hero .tagline{font-size:14px}
- .landing{padding-left:14px;padding-right:14px}
-}
-@media(hover:none){
- .landing-projects .project-link,.resume-grid>.resume-card,.awards-grid>a>div,#contact .contact-item{background:transparent}
-}
-</style>
-
-
-<style id="precision-fixes">
-/* Project surface belongs to the card itself: invisible until hover. */
-.landing-projects .project-link{
-  padding:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  transform:none!important;
-  border-radius:20px;
-}
-.landing-projects .project-card{
-  width:100%!important;
-  padding:12px!important;
-  border-radius:20px!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  transform:none!important;
-  overflow:hidden!important;
-  transition:background .25s ease,box-shadow .25s ease,transform .25s ease!important;
-}
-.landing-projects .project-link:hover .project-card,
-.landing-projects .project-card:hover{
-  background:#fff!important;
-  box-shadow:0 14px 34px rgba(25,30,35,.12)!important;
-  transform:translateY(-4px)!important;
-}
-.landing-projects .project-card-content{
-  padding:16px 7px 7px!important;
-  background:transparent!important;
-}
-.landing-projects .project-card-content h3{text-align:left!important}
-
-/* Restore the original playful process-card treatment; retain dotted section backdrop. */
-.process-grid{gap:40px 32px!important}
-.pcard{
-  background:#fff!important;
-  border:0!important;
-  border-radius:14px!important;
-  box-shadow:0 6px 28px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06)!important;
-  transform:rotate(var(--rot))!important;
-  transition:transform .3s ease,box-shadow .3s ease!important;
-  width:fit-content!important;
-  min-height:0!important;
-}
-.pcard:hover{
-  transform:rotate(0deg) translateY(-6px)!important;
-  box-shadow:0 16px 48px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.07)!important;
-}
-.pcard-number{
-  font-family:'Caveat',cursive!important;
-  font-size:28px!important;
-  font-weight:300!important;
-  color:#c8cdd8!important;
-  padding:24px 24px 0!important;
-}
-.pcard-white{padding:10px 24px 16px!important}
-.pcard-title{font-size:18px!important;font-weight:500!important}
-.pcard-gray{
-  background:#f2f3f5!important;
-  border-radius:10px!important;
-  margin:0 14px 14px!important;
-  padding:14px 16px!important;
-  width:auto!important;
-}
-.pcard-desc{font-size:13.5px!important}
-
-/* Smaller, quieter decorative resume icons. */
-.resume-grid>.resume-card::before{
-  width:76px!important;
-  height:76px!important;
-  right:18px!important;
-  top:17px!important;
-  opacity:.07!important;
-}
-
-/* Give award descriptions and titles comfortable breathing room. */
-.awards-grid>a>div>div{
-  padding:20px 20px 23px!important;
-  text-align:left!important;
-}
-.awards-grid>a>div>div>div:first-child{margin-bottom:8px!important}
-.awards-grid>a>div>div>p{margin-top:10px!important;line-height:1.65!important}
-@media(max-width:560px){
-  .landing-projects .project-link{padding:0!important}
-  .landing-projects .project-card{padding:10px!important}
-  .awards-grid>a>div>div{padding:17px 16px 20px!important}
-}
-</style>
-
-</body>
-</html>
+    </body>
+    </html>
