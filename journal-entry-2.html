@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entry 02 · My Proudest Project: Designing an ETL Flow for Asset Management · Janhavi Waikar</title><style>
+
+:root{--ink:#17191f;--text:#414550;--muted:#747984;--line:#e9eaed;--page:#fff;--soft:#f5f6f7;--radius:24px;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:Outfit,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.site-nav{position:sticky;top:22px;z-index:20;width:max-content;max-width:calc(100% - 28px);margin:22px auto 0;display:flex;align-items:center;gap:20px;padding:9px 10px 9px 22px;border:1px solid #ececef;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 7px 25px rgba(20,24,32,.06)}
+.logo{font-size:22px;font-weight:650;letter-spacing:-.05em}.nav-divider{height:28px;width:1px;background:#e9eaed}.nav-links{display:flex;align-items:center;gap:26px;font-size:14px;color:#4b4e56}.nav-links>a:not(.nav-contact):hover{color:#111}.nav-contact{display:inline-flex;align-items:center;gap:13px;background:#24262b;color:#fff;padding:12px 19px;border-radius:999px;font-weight:600;box-shadow:0 3px 8px #00000014}.hamburger,.nav-mobile{display:none}
+.page-intro{text-align:center;padding:84px 0 50px}.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#777c85;font-weight:650}.page-intro h1{font-size:clamp(42px,5.6vw,64px);line-height:1.1;letter-spacing:-.055em;font-weight:600;margin:13px 0 16px}.page-intro p{max-width:700px;margin:0 auto;color:#555b66;font-size:17px;line-height:1.7}
+.journal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:80px}
+.journal-card{display:flex;flex-direction:column;padding:12px;border-radius:24px;background:transparent;border:1px solid transparent;transition:background .22s ease,box-shadow .22s ease,transform .22s ease}
+.journal-card:hover,.journal-card:focus-visible{background:#fff;box-shadow:0 12px 32px rgba(22,26,34,.09);border-color:#f0f0f2;transform:translateY(-2px);outline:none}
+.card-image{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:15px;background:#f7f7f8}
+.entry-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#777c85;font-weight:700;margin:18px 0 7px}
+.card-title{font-size:23px;line-height:1.3;letter-spacing:-.035em;font-weight:600;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}.tag{font-size:11px;color:#5b606a;background:#f1f2f4;border-radius:999px;padding:5px 10px;line-height:1.35}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#777c85;font-size:12px;margin-top:auto}.card-meta .reading{white-space:nowrap}
+.article-top{max-width:900px;padding:64px 0 30px}.back-link{display:inline-block;font-size:14px;font-weight:600;color:#454952;margin-bottom:26px}.back-link:hover{color:#111}
+.article-top .entry-label{margin:0 0 10px}.article-top h1{font-size:clamp(34px,4.8vw,54px);line-height:1.14;letter-spacing:-.05em;margin:0 0 16px;font-weight:600}.article-meta{display:flex;flex-wrap:wrap;gap:13px;color:var(--muted);font-size:13px;margin-bottom:18px}.article-top .tags{margin-bottom:22px}.article-hero-image{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f7f7f8;border-radius:20px}
+.article-content{max-width:760px;margin:0 auto;padding:10px 24px 88px}.article-content h2{font-size:27px;line-height:1.25;letter-spacing:-.035em;margin:48px 0 14px}.article-content h3{font-size:18px;margin:26px 0 8px}.article-content p{color:#414550;margin:0 0 16px}.article-content ul,.article-content ol{padding-left:22px;color:#414550;margin:10px 0 20px}.article-content li{padding:3px 0}.article-content strong{color:#17191f}
+.article-content blockquote{margin:24px 0;padding:18px 22px;border-left:3px solid #c7cbd1;background:#f6f7f8;border-radius:0 12px 12px 0;color:#343841}
+.article-content table{border-collapse:collapse;width:100%;margin:22px 0 28px;font-size:14px}.article-content th,.article-content td{padding:12px 14px;text-align:left;border-bottom:1px solid #e8e9ec;vertical-align:top}.article-content th{background:#f4f5f6;font-weight:650;color:#30333a}.article-content tr:last-child td{border-bottom:0}
+.article-figure{margin:28px 0}.article-figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f7f7f8;border-radius:16px}.article-figure figcaption{font-size:12px;color:#818590;padding:8px 2px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:#777c85;font-size:12px}
+@media(max-width:850px){.journal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.nav-links{gap:17px}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.site-nav{top:12px;margin-top:12px;width:calc(100% - 24px);justify-content:space-between;padding:9px 13px}.nav-divider,.nav-links{display:none}.hamburger{display:flex;width:38px;height:38px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:0;background:#f2f3f4;border-radius:50%;cursor:pointer}.hamburger span{width:15px;height:1.5px;background:#24262b;border-radius:2px}.nav-mobile{position:absolute;display:none;top:calc(100% + 10px);left:0;right:0;padding:10px;background:#fff;border:1px solid #ececef;border-radius:18px;box-shadow:0 12px 28px #0000000d;flex-direction:column;gap:4px}.nav-mobile.open{display:flex}.nav-mobile>a{padding:11px 12px;border-radius:10px;font-size:14px;color:#4b4e56}.nav-mobile>a:hover{background:#f5f6f7}.nav-mobile .nav-contact{background:#24262b;color:#fff;justify-content:space-between}
+.page-intro{padding:56px 0 34px}.page-intro h1{font-size:44px}.page-intro p{font-size:15px}.journal-grid{grid-template-columns:1fr;gap:12px;padding-bottom:48px}.journal-card{padding:9px}.card-image{aspect-ratio:16/9}.card-title{font-size:22px}.article-top{padding:48px 0 22px}.article-top h1{font-size:35px}.article-content{padding-inline:15px;padding-bottom:58px}.article-content h2{font-size:23px}.article-content table{font-size:12px}.article-content th,.article-content td{padding:9px 8px}.article-hero-image{aspect-ratio:4/3}}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:root {
+            --white: #ffffff;
+            --black: #111111;
+            --ink: #171717;
+            --gray-1: #f8f9fa;
+            --gray-2: #eef0f2;
+            --gray-3: #dfe2e6;
+            --gray-4: #8b9098;
+            --gray-5: #5f646c;
+            --shadow-soft: 0 8px 28px rgba(25, 30, 35, 0.08);
+            --shadow-nav: 0 7px 22px rgba(25, 30, 35, 0.10);
+            --radius-xl: 34px;
+            --radius-lg: 18px;
+            --radius-md: 16px;
+        }
+/* Floating portfolio navigation — matched to index */
+    .site-nav{
+    position:sticky;top:20px;z-index:20;
+    display:flex;justify-content:center;align-items:center;
+    padding:0 10px 0 30px; min-height: 68px; gap:0px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+    border-radius:40px;border:1px solid rgba(232,234,237,.8);
+    width:fit-content;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,.08);
+    }
+    .logo{font-weight:500;font-size:32px;letter-spacing:-1.5px;color:var(--ink);text-decoration:none; padding-right: 22px;
+            margin-right: 2px;}
+    .nav-divider{width:1px;height:36px;background:var(--gray-3)}
+    .nav-links{display:flex;gap:12px;align-items:center}
+    .nav-links a,.nav-mobile a{
+    padding:12px 16px;text-decoration:none;font-size:18px;font-weight:400;
+    color:var(--ink);transition:color .25s ease;font-family:'Outfit',sans-serif;
+    }
+    .nav-links a:hover, .nav-mobile a:hover {
+    color: #70757d;
+    }
+
+    .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    z-index: 100;
+    }
+
+    .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Morph to X Animation when active */
+    .hamburger.is-active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.is-active span:nth-child(2) {
+    opacity: 0;
+    }
+
+    .hamburger.is-active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-mobile {
+    display: none;
+    }
+
+    @media(max-width:1050px){
+    .site-nav{top:16px}
+    }
+
+    @media(max-width:768px){
+    .site-nav{width:calc(100% - 32px);justify-content:flex-start;gap:18px;padding:13px 18px;top:14px}
+    .nav-links{display:none}.nav-divider{display:none}.hamburger{display:flex;margin-left:auto}
+    .nav-mobile.active{position:absolute;display:flex;top:56px;left:0;right:0;padding:16px 18px;flex-direction:column;gap:4px;background:rgba(255,255,255,.98);border:1px solid var(--gray-2);border-radius:18px;box-shadow:var(--shadow-soft)}
+    .nav-mobile a{padding:10px 4px;font-size:14px}
+    }
+
+    
+
+.page-intro{padding:58px 0 36px;text-align:center}
+.page-intro h1{font-size:36px!important;line-height:1.15;letter-spacing:-.7px!important;font-weight:500!important;margin:8px 0 12px}
+.page-intro p{font-size:17px!important;line-height:1.6;max-width:700px;margin:0 auto;color:#4e4e61}
+@media(max-width:768px){.page-intro{padding:42px 0 28px}.page-intro h1{font-size:30px!important}.page-intro p{font-size:15px!important}}
+
+
+/* Navigation copied directly from portfolio index reference */
+:root{--white:#ffffff;--black:#111111;--ink:#171717;--gray-1:#f8f9fa;--gray-2:#eef0f2;--gray-3:#dfe2e6;--gray-4:#8b9098;--gray-5:#5f646c;--shadow-soft:0 8px 28px rgba(25,30,35,.08);--shadow-nav:0 7px 22px rgba(25,30,35,.10);--radius-xl:34px;--radius-lg:18px;--radius-md:16px}
+.site-nav{position:sticky;top:20px;z-index:20;display:flex;justify-content:center;align-items:center;padding:0 10px 0 30px;min-height:68px;gap:0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-radius:40px;border:1px solid rgba(232,234,237,.8);width:fit-content;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.site-nav .logo{font-weight:500;font-size:32px;letter-spacing:-1.5px;color:var(--ink);text-decoration:none;padding-right:22px;margin-right:2px}
+.site-nav .nav-divider{width:1px;height:36px;background:var(--gray-3)}
+.site-nav .nav-links{display:flex;gap:12px;align-items:center}
+.site-nav .nav-links a,.site-nav .nav-mobile a{padding:12px 16px;text-decoration:none;font-size:18px;font-weight:400;color:var(--ink);transition:color .25s ease;font-family:'Outfit',sans-serif}
+.site-nav .nav-links a:hover,.site-nav .nav-mobile a:hover{color:#70757d}
+.site-nav .nav-contact{display:inline-flex;align-items:center;justify-content:center;gap:13px;margin-left:8px;padding:11px 18px;border-radius:999px;color:#fff!important;background:#292b2f;font-size:13px!important;font-weight:500!important;box-shadow:0 5px 14px rgba(0,0,0,.14);transition:all .25s ease}
+.site-nav .nav-links a.nav-contact:hover,.site-nav .nav-mobile a.nav-contact:hover{color:#fff!important;background:#111;transform:translateY(-2px)}
+.site-nav .nav-mobile a.nav-contact{margin:8px 0 0;width:max-content}
+.site-nav .hamburger{display:none;flex-direction:column;justify-content:space-between;width:24px;height:18px;cursor:pointer;background:transparent;border:none;padding:0;z-index:100}
+.site-nav .hamburger span{display:block;width:100%;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s ease,opacity .3s ease}
+.site-nav .hamburger.is-active span:nth-child(1){transform:translateY(8px) rotate(45deg)}.site-nav .hamburger.is-active span:nth-child(2){opacity:0}.site-nav .hamburger.is-active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.site-nav .nav-mobile{display:none}
+@media(max-width:1050px){.site-nav{top:16px}}
+@media(max-width:768px){.site-nav{width:calc(100% - 32px);justify-content:flex-start;gap:18px;padding:13px 18px;top:14px}.site-nav .nav-links{display:none}.site-nav .nav-divider{display:none}.site-nav .hamburger{display:flex;margin-left:auto}.site-nav .nav-mobile.active{position:absolute;display:flex;top:56px;left:0;right:0;padding:16px 18px;flex-direction:column;gap:4px;background:rgba(255,255,255,.98);border:1px solid var(--gray-2);border-radius:18px;box-shadow:var(--shadow-soft)}.site-nav .nav-mobile a{padding:10px 4px;font-size:14px}}
+/* Align journal title sizing to the index hero scale */
+.page-intro{padding:56px 0 36px}.page-intro h1{font-size:40px;line-height:1.05;letter-spacing:-1px;font-weight:500;margin:8px 0 12px;color:#111}.page-intro p{font-size:17px;line-height:1.55;color:#4e4e61}
+@media(max-width:560px){.page-intro h1{font-size:clamp(28px,8vw,40px);letter-spacing:-1px}}
+
+</style></head><body><nav class="site-nav" aria-label="Primary navigation">
+<a href="journal.html" class="logo">JW</a>
+<div class="nav-divider" aria-hidden="true"></div>
+<div class="nav-links">
+<a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#about">About Me</a>
+<a class="nav-contact" href="../index.html#contact">Get In Touch <span aria-hidden="true">↗</span></a>
+</div>
+<button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" type="button"><span></span><span></span><span></span></button>
+<div class="nav-mobile" id="navMobile"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#about">About Me</a><a class="nav-contact" href="../index.html#contact">Get In Touch <span aria-hidden="true">↗</span></a></div>
+</nav>
+<script>const menuButton=document.getElementById('hamburger');const mobileMenu=document.getElementById('navMobile');menuButton.addEventListener('click',()=>{const open=mobileMenu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu')});document.addEventListener('click',event=>{if(!event.target.closest('.site-nav')){mobileMenu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}});</script>
+<header class="article-top wrap"><a class="back-link" href="journal.html">← Back to My Journal</a><div class="entry-label">Entry 02</div><h1>My Proudest Project: Designing an ETL Flow for Asset Management</h1><div class="article-meta"><span>Written in May 2026</span><span>6 min read</span></div><div class="tags"><span class="tag">Enterprise UX</span><span class="tag">Data-Heavy Design</span><span class="tag">Automation</span><span class="tag">Asset Management</span></div><img class="article-hero-image" src="images/etlblog.webp" alt="ETL Workflow · Asset Management illustration"></header>
+<main class="article-content"><h2>The Problem</h2><p>In asset management, a single analyst often handles many client portfolios across multiple modules. Getting data into the tool was the hardest part of their job.</p><p>At first it looked like one file with a bunch of numbers. In reality, the structure was far more complex:</p><ul><li><strong>6 modules</strong> per client</li><li><strong>50+ products</strong> within each module</li><li>Products divided into sub-products (vehicles)</li><li><strong>400+ files</strong> arriving in the analyst's mailbox every month or quarter, depending on the module</li><li>No standard template. Formats varied by module and by client.</li></ul>
+<h2>What I Designed</h2><p>I designed an ETL (Extract, Transform, Load) functionality inside our existing tool. It handled every data extraction with built-in audit trails and error recognition.</p><h2>How It Works</h2><ul><li><strong>Mapping templates:</strong> research and testing narrowed hundreds of file formats down to <strong>12 mapping templates</strong>.</li><li><strong>Backend automation:</strong> templates are applied automatically, so analysts don't set them up by hand.</li><li><strong>User override:</strong> analysts can step in and correct a mapping anytime.</li><li><strong>Learning over time:</strong> the system learns from its mistakes, so accuracy improves every day.</li><li><strong>Audit and error recognition:</strong> every import is traceable, and errors are flagged clearly.</li></ul>
+<h2>The Results</h2><table><thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Weekly data-entry effort</td><td>18 hrs</td><td><strong>4 hrs</strong></td></tr><tr><td>Extraction accuracy</td><td>n/a</td><td><strong>96%</strong></td></tr><tr><td>Template types</td><td>Many unstructured formats</td><td><strong>12 mapping templates</strong></td></tr><tr><td>Accuracy trend</td><td>n/a</td><td>Improved from 89% to 96% over the first 3 months</td></tr></tbody></table><p>That's roughly <strong>14 hours saved per analyst, per week.</strong></p>
+<h2>The Process Behind It</h2><p>The project demanded a lot of research, deep thinking, testing, and plenty of errors along the way. I iterated through <strong>8 rounds of testing</strong> with analysts before the flow felt right.</p><h2>Why It Matters to Me</h2><p>Solving a problem this complex, one that saved real people real hours, is my proudest moment so far. It taught me that the best enterprise UX is often invisible. The best outcome is an analyst who no longer has to think about the import at all.</p><p style="margin-top:48px"><a class="back-link" href="journal.html">← Back to all journal entries</a></p></main><footer><div class="wrap">© 2026 Janhavi Waikar · <a href="../index.html">Portfolio home</a></div></footer><script>
+const hamburger=document.getElementById('hamburger');
+const navMobile=document.getElementById('navMobile');
+if(hamburger&&navMobile){hamburger.addEventListener('click',()=>{const active=navMobile.classList.toggle('active');hamburger.classList.toggle('is-active',active);hamburger.setAttribute('aria-expanded',String(active));hamburger.setAttribute('aria-label',active?'Close menu':'Open menu');});navMobile.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navMobile.classList.remove('active');hamburger.classList.remove('is-active');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','Open menu');}));}
+</script>
+<script>(function(){const b=document.getElementById('hamburger'),m=document.getElementById('navMobile');if(!b||!m)return;b.addEventListener('click',function(){const active=m.classList.toggle('active');b.classList.toggle('is-active',active);b.setAttribute('aria-expanded',String(active));b.setAttribute('aria-label',active?'Close menu':'Open menu')});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('active');b.classList.remove('is-active');b.setAttribute('aria-expanded','false')}));})();</script>
+</body></html>
